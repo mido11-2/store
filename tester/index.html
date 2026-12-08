@@ -110,7 +110,7 @@ button:active{transform:scale(.96)}
  .note,.sbox small{display:none}.warn{font-size:10.5px;margin-top:5px;line-height:1.3}.bat{font-size:11px;padding:5px 9px;gap:5px}.bat svg{width:22px;height:11px}.status{font-size:11.5px;padding:5px 9px}
  .pos{width:96px;height:96px;margin-bottom:3px}.pos i{width:4px;height:4px}
  .sticks{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}.sbox{min-width:0}.pos{width:100%;max-width:96px;height:auto;aspect-ratio:1/1}.reset{display:none}
- .hnote{font-size:10.5px;margin-top:4px}.vd{font-size:10.5px;line-height:1.25}.trmeta{font-size:10px}
+ .hnote{font-size:10.5px;margin-top:4px}.tp-read{font-size:10.5px;padding-bottom:2px}
  .row{margin:4px 0;font-size:12px}.row .v{width:34px}
  .btns{gap:6px}button{padding:7px 8px;font-size:12px;flex:1}
  .hint{font-size:11.5px;padding-bottom:6px}
@@ -136,9 +136,7 @@ button:active{transform:scale(.96)}
 .tp.down{stroke:#7ef0ff;stroke-width:2.6;stroke-dasharray:none;fill:rgba(39,211,255,.28)}
 .tp-dot{fill:#7ef0ff;opacity:0;pointer-events:none;filter:drop-shadow(0 0 5px #27d3ff);transition:opacity .12s}
 .tp-trail{fill:#27d3ff;pointer-events:none}
-.trmeta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--mut);margin:0 0 2px}
-.vd{font-size:11.5px;color:var(--mut);margin:0 0 6px;line-height:1.35}
-.vd.ok{color:var(--ok)}.vd.warn{color:#ffb020}.vd.bad{color:var(--bad)}
+.tp-read{position:absolute;left:0;right:0;bottom:8px;padding:0 10px;text-align:center;font-size:11.5px;color:var(--cyan);opacity:.85;pointer-events:none}
 .hnote{color:var(--mut);font-size:11.5px;margin-top:6px;line-height:1.35}
 .hnote.ok{color:var(--ok)}.hnote.warn{color:#ffb020}.hnote.bad{color:var(--bad)}
 .mini{margin-top:4px;padding:4px 10px;font-size:11.5px;border-radius:10px;flex:none}
@@ -167,14 +165,15 @@ button:active{transform:scale(.96)}
     <div class="hint" id="hint">وصّل الدراع بكابل USB أو بلوتوث ودوس أي زرار. الفحص على جهازك ومفيش بيانات بتتبعت.</div>
     <div class="hint chg" id="chg" style="display:none"></div>
     <div class="hint" id="pad-name" style="display:none"></div>
+    <div class="tp-read" id="tp-read" style="display:none"></div>
   </div>
   <section class="panel p-prog">
     <h2>معايرة المركز</h2>
     <p class="big" id="cal-msg">وصّل الدراع بكابل USB ودوس الزرار.</p>
     <div class="prog"><div id="cal-bar"></div></div>
     <div class="btns" style="margin-top:8px"><button class="calgo" id="cal-btn">معايرة المركز</button></div>
-    <div class="btns" style="margin-top:6px"><button class="mini" id="rst-btn" disabled>ريست الدراع</button><button class="mini" id="chk-btn" disabled>فحص الدراع: أصلي ولا كوبي</button></div>
-    <p class="hnote" id="hid-note">الريست والفحص محتاجين كابل USB على كروم أو إيدج من كمبيوتر.</p>
+    <div class="btns" style="margin-top:6px"><button class="mini" id="rst-btn" disabled>ريست الدراع</button><button class="mini" id="chk-btn" disabled>معلومات الدراع</button></div>
+    <p class="hnote" id="hid-note">الريست والمعلومات والتاتش محتاجين كابل USB على كروم أو إيدج من كمبيوتر.</p>
   </section>
   <section class="panel p-drift">
     <h2>حركة العصيان</h2>
@@ -186,12 +185,8 @@ button:active{transform:scale(.96)}
   <section class="panel p-trig">
     <h2>التريجرز L2 / R2</h2>
     <div class="row"><span class="lbl">L2</span><div class="bar"><div id="l2b"></div></div><span class="v" id="l2v">0%</span></div>
-    <div class="trmeta"><span class="chip idle" id="l2c">كليك</span><span id="l2mm">أقل 0% • أعلى 0%</span></div>
-    <p class="vd" id="l2vd">دوس التريجر لآخره عشان نقرا.</p>
     <div class="row"><span class="lbl">R2</span><div class="bar"><div id="r2b"></div></div><span class="v" id="r2v">0%</span></div>
-    <div class="trmeta"><span class="chip idle" id="r2c">كليك</span><span id="r2mm">أقل 0% • أعلى 0%</span></div>
-    <p class="vd" id="r2vd">دوس التريجر لآخره عشان نقرا.</p>
-    <div class="btns"><button class="mini" id="trz">تصفير القراية</button></div>
+    <p class="note">دوس لآخره، لازم توصل 100%.</p>
   </section>
   <section class="panel p-buzz">
     <h2>الاهتزاز</h2>
@@ -219,9 +214,8 @@ button:active{transform:scale(.96)}
     tpTrailTick();
     var p=getPad();
     if(!p){
-      tpPadDown=false;paintTp();
-      trIdle();
-      if(lastOn||!$('status').className){$('status').className='status';$('stxt').textContent='مستني الدراع';$('hint').style.display='';$('pad-name').style.display='none';lastOn=false}
+      if(!hidTpDraw()){tpPadDown=false;paintTp()}
+      if(lastOn||!$('status').className){$('status').className='status';$('stxt').textContent='مستني الدراع';if(!(window.__hidTp&&window.__hidTp.seen))$('hint').style.display='';$('pad-name').style.display='none';lastOn=false}
     }else{
       lastOn=true;
       $('status').className='status on';$('stxt').textContent='الدراع متوصل';$('hint').style.display='none';$('pad-name').style.display='';
@@ -231,9 +225,11 @@ button:active{transform:scale(.96)}
       var tpi=tpIndex(p);
       tpPadDown=!!(tpi>=0&&p.buttons[tpi]&&p.buttons[tpi].pressed);
       paintTp();
-      var tt=padTouch(p);
-      if(tt){var tpx=tpX+4+tt.x*(tpW-8),tpy=tpY+4+tt.y*(tpH-8);tpShow(tpx,tpy);tpPush(tpx,tpy)}
-      else if(!tpHot)tpDotEl.style.opacity='0';
+      if(!hidTpDraw()){
+        var tt=padTouch(p);
+        if(tt){var tpx=tpX+4+tt.x*(tpW-8),tpy=tpY+4+tt.y*(tpH-8);tpShow(tpx,tpy);tpPush(tpx,tpy)}
+        else if(!tpHot)tpDotEl.style.opacity='0';
+      }
       var a=p.axes,raw=[a[0]||0,a[1]||0,a[2]||0,a[3]||0];
       var lx=raw[0]-off[0],ly=raw[1]-off[1],rx=raw[2]-off[2],ry=raw[3]-off[3];
       $('capL').style.transform='translate('+(lx*8)+'px,'+(ly*8)+'px)';
@@ -246,8 +242,6 @@ button:active{transform:scale(.96)}
       $('l2b').style.width=pct(l2);$('l2v').textContent=pct(l2);$('r2b').style.width=pct(r2);$('r2v').textContent=pct(r2);
       $('l2f').setAttribute('y',34-22*l2);$('l2f').setAttribute('height',22*l2);
       $('r2f').setAttribute('y',34-22*r2);$('r2f').setAttribute('height',22*r2);
-      trUpd('l2',l2,!!(p.buttons[6]&&p.buttons[6].pressed));
-      trUpd('r2',r2,!!(p.buttons[7]&&p.buttons[7].pressed));
     }
     requestAnimationFrame(tick);
   }
@@ -257,40 +251,6 @@ button:active{transform:scale(.96)}
     else $('buzz-note').textContent='الاهتزاز مش مدعوم من التوصيلة دي. جرّب دراع PS5 بكابل USB على جوجل كروم.'}
   $('buzz-soft').addEventListener('click',function(){buzz(0.2,0.9)});
   $('buzz-strong').addEventListener('click',function(){buzz(1,1)});
-  /* ---- Trigger diagnosis: click bit, min/max, verdict ---- */
-  var TR={l2:{min:null,max:0,seen:false},r2:{min:null,max:0,seen:false}},trLive=false;
-  function trVerdict(t){
-    if(t.max<0.05)return [t.seen?'الكليك شغال والقراية واقفة، المشكلة في التلامس مش في الزرار':'القراية واقفة، المشكلة في المطاط أو التلامس','bad'];
-    if(t.max<=0.85)return ['القراية ناقصة، جرّب تركب المطاط تاني','warn'];
-    return ['التريجر سليم','ok'];
-  }
-  function trUpd(k,v,click){
-    var t=TR[k];if(!t)return;trLive=true;
-    if(t.min===null||v<t.min)t.min=v;
-    if(v>t.max)t.max=v;
-    if(click)t.seen=true;
-    $(k+'c').className='chip '+(click?'ok':'idle');
-    $(k+'mm').textContent='أقل '+Math.round(t.min*100)+'% • أعلى '+Math.round(t.max*100)+'%';
-    var r=trVerdict(t),el=$(k+'vd');
-    if(el.textContent!==r[0])el.textContent=r[0];
-    el.className='vd '+r[1];
-  }
-  function trIdle(){
-    if(!trLive)return;trLive=false;
-    ['l2','r2'].forEach(function(k){
-      $(k+'c').className='chip idle';
-      $(k+'mm').textContent='أقل 0% • أعلى 0%';
-      $(k+'vd').textContent='وصّل الدراع عشان نقرا التريجر.';
-      $(k+'vd').className='vd'});
-  }
-  $('trz').addEventListener('click',function(){
-    TR.l2={min:null,max:0,seen:false};TR.r2={min:null,max:0,seen:false};trLive=false;
-    ['l2','r2'].forEach(function(k){
-      $(k+'c').className='chip idle';
-      $(k+'mm').textContent='أقل 0% • أعلى 0%';
-      $(k+'vd').textContent='اتصفّرت. دوس التريجر لآخره تاني.';
-      $(k+'vd').className='vd'});
-  });
   /* ---- Touchpad zone on the drawing ---- */
   var NS='http://www.w3.org/2000/svg', svgEl=$('pad');
   var tpEl=els[17];
@@ -305,6 +265,13 @@ button:active{transform:scale(.96)}
   function tpCls(){var d=tpDownMouse||tpPadDown;return 'btn'+(d?' on':'')+' tp'+(tpHot?' hot':'')+(d?' down':'')}
   function paintTp(){if(tpEl)tpEl.setAttribute('class',tpCls())}
   function tpShow(x,y){tpDotEl.setAttribute('cx',x.toFixed(2));tpDotEl.setAttribute('cy',y.toFixed(2));tpDotEl.style.opacity='1'}
+  function hidTpDraw(){
+    var ht=window.__hidTp;
+    if(!ht||!ht.on||!tpEl)return false;
+    var q=tpIn({x:tpX+tpW*(ht.x/1920),y:tpY+tpH*(ht.y/942)});
+    tpPadDown=true;paintTp();tpShow(q.x,q.y);tpPush(q.x,q.y);
+    return true;
+  }
   function tpPush(x,y){var n=tpTrail.length,tp=tpTrail[n-1];if(tp&&Math.abs(tp.x-x)<1.2&&Math.abs(tp.y-y)<1.2)return;tpTrail.push({x:x,y:y,t:performance.now()});if(tpTrail.length>60)tpTrail.shift()}
   function tpTrailTick(){
     var now=performance.now(),i,c,idx,pt,age;
@@ -361,12 +328,14 @@ button:active{transform:scale(.96)}
   var $=function(i){return document.getElementById(i)};
   var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
   var FILTERS=[{vendorId:0x054c,productId:0x05c4},{vendorId:0x054c,productId:0x09cc},{vendorId:0x054c,productId:0x0ce6}];
-  var st={dev:null,kind:null,ready:false,busy:false,len:0,granted:false,genuine:null};
+  var st={dev:null,kind:null,ready:false,busy:false,len:0,granted:false,factory:null};
   var supported=function(d){return d.vendorId===0x054c&&(d.productId===0x05c4||d.productId===0x09cc||d.productId===0x0ce6)};
   var batEl=$('bat'),batTx=$('bat-tx'),batFill=$('bat-fill'),batBolt=$('bat-bolt');
-  function batSet(mode,pct,chg){
+  function batSet(mode,pct,chg,lvl,state){
     batEl.className='bat '+mode;
-    if(mode==='ok'){var c=pct>40?'#2ee59d':(pct>20?'#ffb020':'#ff4d6a');batFill.setAttribute('width',Math.max(1,Math.round(pct*0.2)));batFill.setAttribute('fill',c);batTx.textContent='الشحن '+pct+'%'+(chg?' (بيشحن)':'');batBolt.style.display=chg?'':'none'}
+    if(mode==='ok'){var c=pct>40?'#2ee59d':(pct>20?'#ffb020':'#ff4d6a');batFill.setAttribute('width',Math.max(1,Math.round(pct*0.2)));batFill.setAttribute('fill',c);
+      var t=(state==='full'?'مشحون 100%':pct+'%')+(lvl===undefined?'':' • '+lvl+'/10');
+      batTx.textContent=t+(state==='charging'?' • بيشحن':'');batBolt.style.display=chg?'':'none'}
     else if(mode==='link'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='دوس هنا واختار الدراع (مرة واحدة بس) عشان الشحن يظهر لوحده'}
     else if(mode==='err'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='مش قادر يفتح الدراع. اقفل أي برنامج بيستخدمه (Steam مثلاً) وافصل وصّل الكابل'}
     else if(mode==='plug'){batFill.setAttribute('width',0);batBolt.style.display='none';batTx.textContent='وصّل دراع والشحن هيظهر لوحده'}
@@ -379,16 +348,10 @@ button:active{transform:scale(.96)}
     else if(n===77&&kind==='ds4'&&id===0x11)o=31; /* Bluetooth, full report */
     else if(n===77&&kind==='ds5'&&id===0x31)o=53; /* Bluetooth, full report */
     if(o<0||o>=n)return null;
-    var b=d.getUint8(o),lvl=0,raw=0,state='';
-    if(kind==='ds4'){var dat=b&15,cable=((b>>4)&1)===1;raw=dat;
-      if(cable){if(dat<10){lvl=Math.min(dat*10+5,100);state='charging'}else if(dat===10){lvl=100;state='charging'}else if(dat===11){lvl=100;state='full'}else{state='error'}}
-      else{lvl=dat<10?dat*10+5:100;state='notcharging'}}
-    else{var c=b&15,s=b>>4;raw=c;
-      if(s===0){lvl=Math.min(c*10+5,100);state='notcharging'}
-      else if(s===1){lvl=Math.min(c*10+5,100);state='charging'}
-      else if(s===2){lvl=100;state='full'}
-      else state='error'}
-    return {pct:lvl,chg:state==='charging',usb:usb,state:state,raw:raw}}
+    var b=d.getUint8(o),lvl=b&15,s=(b>>4)&7;
+    if(lvl>10)lvl=10;
+    var state=s===1?'charging':(s===2?'full':(s===0?'notcharging':'error'));
+    return {pct:lvl*10,level:lvl,chg:state==='charging',usb:usb,state:state,raw:b}}
   /* auto charging check (USB only): starts on connect, runs ~3 minutes */
   var CHGWIN=180000,CHGSAMP=3000,diag={last:null,ts:0};
   var chgEl=$('chg');
@@ -435,12 +398,43 @@ button:active{transform:scale(.96)}
     var stWord=r.state==='charging'?'بيشحن':(r.state==='notcharging'?'مش بيشحن':(r.state==='full'?'ممتلئ':'خطأ'));
     chgShow(r.state==='charging'?'ok':'warn','جاري فحص الشحن… دلوقتي '+r.pct+'% ('+stWord+') • فاضل '+Math.ceil((CHGWIN-el)/1000)+' ثانية');
   },500);
+  /* ---- Touchpad read from the DS4 USB input report (0x01) ----
+   * Block starts at byte 34 of the raw report (report id stripped by WebHID, so index 33 here):
+   * tracking number (bit 7 = no finger), X low 8, X high nibble / Y low nibble, Y high 8.
+   * The same 4-byte block follows for a second finger. 12-bit X (0..1919) and Y (0..941).
+   * Offsets match the touchpadOffset: 34 used by dualshock-tools for the same report. */
+  var tpOut={on:false,x:0,y:0,f:0,seen:0},tpUpdAt=0,tpReadEl=$('tp-read');
+  function tpReadUpd(){
+    if(!tpReadEl||!tpOut.seen)return;
+    tpReadEl.style.display='';
+    var hn=document.getElementById('hint');if(hn)hn.style.display='none';
+    tpReadEl.textContent=tpOut.on?('التاتش: X '+tpOut.x+' • Y '+tpOut.y+(tpOut.f>1?' • إصبعين':' • إصبع واحد')):'التاتش: مفيش لمسة';
+  }
+  function parseTp(d){
+    var i,act=[],base,tr,x,y;
+    for(i=0;i<2;i++){
+      base=33+i*4;
+      if(base+3>=d.byteLength)break;
+      tr=d.getUint8(base);
+      if(tr&0x80)continue;
+      x=d.getUint8(base+1)|((d.getUint8(base+2)&0x0f)<<8);
+      y=(d.getUint8(base+2)>>4)|(d.getUint8(base+3)<<4);
+      if(x>1919||y>941)continue;
+      act.push({id:tr&0x7f,x:x,y:y});
+    }
+    var t=act[0]||null;
+    tpOut.on=!!t;tpOut.f=act.length;
+    if(t){tpOut.x=t.x;tpOut.y=t.y}
+    window.__hidTp=tpOut;
+    if(tpOut.seen++===0||Date.now()-tpUpdAt>120){tpUpdAt=Date.now();tpReadUpd()}
+  }
   var lastBat=0,seen=0;
   function onInput(e){
     st.len=e.data.byteLength;seen++;
+    if(st.kind==='ds4'&&e.reportId===0x01&&e.data.byteLength>=41)parseTp(e.data);
     var r=parseBattery(st.kind,e);diag.last=r;diag.ts=Date.now();
     var now=Date.now();if(now-lastBat<700)return;lastBat=now;
-    if(r)batSet('ok',r.pct,r.chg);else batSet('na')}
+    if(r)batSet('ok',r.pct,r.chg,r.level,r.state);else batSet('na')}
   async function attach(dev){
     if(st.dev&&st.dev!==dev){try{st.dev.oninputreport=null}catch(x){}}
     if(!dev.opened)await dev.open();
@@ -452,7 +446,7 @@ button:active{transform:scale(.96)}
       if(l.length){st.granted=true;try{await attach(l[0])}catch(x){st.dev=null;batSet('err')}}
       else if(!st.dev)batSet(st.granted?'plug':'link')}catch(x){if(!st.dev)batSet(st.granted?'plug':'link')}}
   if(navigator.hid){
-    navigator.hid.addEventListener&&navigator.hid.addEventListener('disconnect',function(e){if(st.dev===e.device){st.dev=null;st.ready=false;st.genuine=null;autoAttach()}});
+    navigator.hid.addEventListener&&navigator.hid.addEventListener('disconnect',function(e){if(st.dev===e.device){st.dev=null;st.ready=false;st.factory=null;tpOut.seen=0;if(tpReadEl)tpReadEl.style.display='none';autoAttach()}});
     navigator.hid.addEventListener&&navigator.hid.addEventListener('connect',function(e){if(supported(e.device)&&!st.dev){st.granted=true;attach(e.device).catch(function(){st.dev=null;batSet('err')})}});
   }
   batEl.addEventListener('click',async function(){
@@ -480,8 +474,8 @@ button:active{transform:scale(.96)}
 
   async function checkDS4(){
     var v=await recv(0xa3,2000);
-    if(v.getUint8(0)!==0xa3||v.buffer.byteLength<49)throw new Error('clone');
-    try{await recv(0x81,1000)}catch(e){throw new Error('clone')}
+    if(v.getUint8(0)!==0xa3||v.buffer.byteLength<49)throw new Error('nofactory');
+    try{await recv(0x81,1000)}catch(e){throw new Error('nofactory')}
   }
   async function checkDS5(){
     var v=await recv(0x20,2000);
@@ -489,10 +483,10 @@ button:active{transform:scale(.96)}
     var d=new TextDecoder().decode(v.buffer.slice(1,12));
     if(/ 2020| 2021/.test(d))throw new Error('oldfw');
     var y=parseInt(d.trim().slice(-4),10);
-    if(y>new Date().getFullYear())throw new Error('clone');
+    if(y>new Date().getFullYear())throw new Error('nofactory');
     await send(0x80,[12,2]);await sleep(100);
     var m=await recv(0x81,2000);
-    if(m.getUint8(0)!==129||m.getUint8(1)!==12||(m.getUint8(2)!==2&&m.getUint8(2)!==4)||m.getUint8(3)!==2)throw new Error('clone');
+    if(m.getUint8(0)!==129||m.getUint8(1)!==12||(m.getUint8(2)!==2&&m.getUint8(2)!==4)||m.getUint8(3)!==2)throw new Error('nofactory');
   }
 
   var P={
@@ -517,7 +511,7 @@ button:active{transform:scale(.96)}
 
   function reason(e){
     var m=(e&&e.message)||'';
-    if(m==='clone')return 'الدراع ده شكله مش أصلي (كلون). المعايرة متوقفة عشان الأمان.';
+    if(m==='nofactory')return 'الدراع مش بيرد على أوامر المصنع. المعايرة متوقفة عشان الأمان.';
     if(m==='oldfw')return 'فيرموير دراع PS5 قديم. حدّثه الأول وبعدين جرّب.';
     if(m==='no input')return 'مفيش بيانات جاية من الدراع. وصّله بكابل USB.';
     return null}
@@ -534,11 +528,11 @@ button:active{transform:scale(.96)}
       if(len!==63){say('الدراع متوصل بلوتوث. المعايرة بتشتغل بكابل USB بس. وصّله بكابل وجرّب تاني.','err');return}
       say('بفحص الدراع...');prog(10);
       if(st.kind==='ds5'){await checkDS5()}else{await checkDS4()}
-      st.genuine=true;st.ready=true;prog(0);
+      st.factory=true;st.ready=true;prog(0);
       say('الدراع جاهز ('+(st.kind==='ds5'?'PS5 DualSense':'PS4 DualShock 4')+'). سيب العصيان في النص من غير لمس ودوس تأكيد.','ok');
       btn.textContent='تأكيد وابدأ المعايرة';
     }catch(e){
-      if(e&&e.message==='clone')st.genuine=false;
+      if(e&&e.message==='nofactory')st.factory=false;
       await closeDev();btn.textContent='معايرة المركز';prog(0);
       say(reason(e)||'ماقدرتش أتصل بالدراع. وصّله بكابل USB وجرّب تاني.','err')
     }finally{st.busy=false;btn.disabled=false}
@@ -575,7 +569,7 @@ button:active{transform:scale(.96)}
     if(st.ready)run();else connect();
   });
 
-  /* ---- Genuine/clone check and pad reset (DS4 SET_TEST_COMMAND 0xa0) ---- */
+  /* ---- Pad info and pad reset (DS4 SET_TEST_COMMAND 0xa0) ---- */
   var rstBtn=$('rst-btn'),chkBtn=$('chk-btn'),hidNote=$('hid-note'),resUntil=0;
   function hnote(t,cls){hidNote.textContent=t;hidNote.className='hnote'+(cls?' '+cls:'')}
   function showRes(t,cls){hnote(t,cls);resUntil=Date.now()+15000}
@@ -592,37 +586,38 @@ button:active{transform:scale(.96)}
     if(a===0xb4)return 'JDM-055';
     return 'مش معروف';
   }
-  async function genuine(){
+  async function probe(){
     if(!st.dev||!st.dev.opened)throw new Error('nodev');
     if(st.kind==='ds5'){
       var d=await recv(0x20,2000);
       var txt=new TextDecoder().decode(d.buffer.slice(1,12)).replace(/\0/g,'').trim();
-      await checkDS5();st.genuine=true;
-      return {clone:false,kind:'ds5',build:txt};
+      await checkDS5();st.factory=true;
+      return {factory:true,kind:'ds5',build:txt};
     }
     var v=await recv(0xa3,2000);
-    if(v.getUint8(0)!==0xa3||v.buffer.byteLength<49){st.genuine=false;return {clone:true,kind:'ds4'}}
+    if(v.getUint8(0)!==0xa3||v.buffer.byteLength<49){st.factory=false;return {factory:false,kind:'ds4'}}
     var k1=new TextDecoder().decode(v.buffer.slice(1,0x10)).replace(/\0/g,'');
     var k2=new TextDecoder().decode(v.buffer.slice(0x10,0x20)).replace(/\0/g,'');
     var hwMaj=v.getUint16(0x21,true),hwMin=v.getUint16(0x23,true);
     var swMaj=v.getUint32(0x25,true),swMin=v.getUint16(0x29,true);
-    try{await recv(0x81,1000)}catch(e){st.genuine=false;return {clone:true,kind:'ds4'}}
-    st.genuine=true;
-    return {clone:false,kind:'ds4',build:(k1+' '+k2).replace(/\s+/g,' ').trim(),hw:hx(hwMaj)+':'+hx(hwMin),sw:hx(swMaj)+':'+hx(swMin),board:boardModel(hwMin)};
+    var out={factory:true,kind:'ds4',build:(k1+' '+k2).replace(/\s+/g,' ').trim(),hw:hx(hwMaj)+':'+hx(hwMin),sw:hx(swMaj)+':'+hx(swMin),board:boardModel(hwMin)};
+    try{await recv(0x81,1000)}catch(e){out.factory=false}
+    st.factory=out.factory;
+    return out;
   }
   function hidReq(){
-    if(!navigator.hid)return 'متصفحك مش بيدعم WebHID. الريست والفحص يشتغلوا من كروم أو إيدج على كمبيوتر بكابل USB.';
-    if(!st.dev||!st.dev.opened)return 'وصّل الدراع بكابل USB. الريست والفحص محتاجين الكابل.';
-    if(st.genuine===false)return 'الدراع ده كوبي: أوامر المصنع مش موجودة. الريست والمعايرة مقفولين عشان الكتابة ممكن تضرّه.';
-    if(st.kind!=='ds4')return 'الدراع متوصل. الريست ده للدراع PS4 بس، والفحص شغال.';
-    return 'الدراع متوصل بكابل USB. الريست والفحص جاهزين.';
+    if(!navigator.hid)return 'متصفحك مش بيدعم WebHID. الريست والمعلومات والتاتش يشتغلوا من كروم أو إيدج على كمبيوتر بكابل USB.';
+    if(!st.dev||!st.dev.opened)return 'وصّل الدراع بكابل USB. الريست والمعلومات والتاتش محتاجين الكابل.';
+    if(st.factory===false)return 'الدراع ده مش بيرد على أوامر المصنع. الريست والمعايرة مقفولين عشان الكتابة ممكن تضرّه.';
+    if(st.kind!=='ds4')return 'الدراع متوصل. الريست والتاتش للدراع PS4 بكابل USB، والمعلومات شغالة.';
+    return 'الدراع متوصل بكابل USB. الريست والمعلومات والتاتش جاهزين.';
   }
   function syncHid(){
-    var noHid=!navigator.hid,noDev=!(st.dev&&st.dev.opened),clone=st.genuine===false,ds5=!!(st.dev&&st.kind!=='ds4');
+    var noHid=!navigator.hid,noDev=!(st.dev&&st.dev.opened),nofac=st.factory===false,ds5=!!(st.dev&&st.kind!=='ds4');
     chkBtn.disabled=noHid||noDev;
-    rstBtn.disabled=noHid||noDev||clone||ds5;
-    if(clone)btn.disabled=true;else if(!st.busy)btn.disabled=false;
-    if(Date.now()>resUntil)hnote(hidReq(),clone?'bad':'');
+    rstBtn.disabled=noHid||noDev||nofac||ds5;
+    if(nofac)btn.disabled=true;else if(!st.busy)btn.disabled=false;
+    if(Date.now()>resUntil)hnote(hidReq(),nofac?'bad':'');
   }
   setInterval(syncHid,1000);
   syncHid();
@@ -631,10 +626,10 @@ button:active{transform:scale(.96)}
     if(st.kind!=='ds4'){showRes('الريست ده للدراع PS4 بس.','bad');return}
     rstBtn.disabled=true;
     try{
-      if(st.genuine!==true){
-        showRes('بتأكد إن الدراع أصلي الأول...');
-        var g=await genuine();
-        if(g.clone){showRes('الدراع ده كوبي، مش هبعتله أوامر مصنع.','bad');return}
+      if(st.factory!==true){
+        showRes('بجرّب أوامر المصنع الأول...');
+        var g=await probe();
+        if(!g.factory){showRes('الدراع مش بيرد على أوامر المصنع، مش هبعتله ريست.','bad');return}
       }
       await send(0xa0,[4,1,0]);
       showRes('اتبعت الريست. استنى لحظة، الدراع بيرجع يعمل ريستارت لوحده.','ok');
@@ -645,13 +640,14 @@ button:active{transform:scale(.96)}
   chkBtn.addEventListener('click',async function(){
     chkBtn.disabled=true;
     try{
-      showRes('بفحص الدراع...');
-      var g=await genuine();
-      if(g.clone)showRes('كوبي ✗ • الدراع ده مش أصلي وأوامر المصنع مش موجودة فيه. المعايرة والريست مقفولين عشان الكتابة ممكن تضرّه.','bad');
-      else if(g.kind==='ds5')showRes('أصلي ✓ • بناء '+g.build+' • المعايرة شغالة.','ok');
-      else showRes('أصلي ✓ • بناء '+g.build+' • هارد '+g.hw+' • سوفت '+g.sw+' • بورد '+g.board+' • المعايرة شغالة.','ok');
+      showRes('بقرا معلومات الدراع...');
+      var g=await probe();
+      var noJudge=' • الدراعات المقلّدة بتطلّع نفس القيم دي، فالقراية دي مش اختبار أصالة، ومتحكمش على الدراع بيها.';
+      if(g.kind==='ds5')showRes('معلومات الدراع • بناء '+g.build+noJudge,'');
+      else if(!g.build)showRes('الدراع مش بيرد على أمر معلومات المصنع، فمفيش قيم تتقرا. المعايرة والريست مقفولين عشان الكتابة ممكن تضرّه.','bad');
+      else showRes('معلومات الدراع • بناء '+g.build+' • هارد '+g.hw+' • سوفت '+g.sw+' • بورد '+g.board+(g.factory?'':' • الدراع مش بيرد على أوامر المصنع فالمعايرة والريست مقفولين')+noJudge,'');
     }catch(e){
-      showRes('الفحص مكمّلش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه.','bad');
+      showRes('القراية مكملتش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه.','bad');
     }finally{chkBtn.disabled=false;syncHid()}
   });
 })();
