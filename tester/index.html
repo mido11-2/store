@@ -458,8 +458,11 @@ button:active{transform:scale(.96)}
   function prog(p){bar.style.width=p+'%'}
   function withTimeout(p,ms,label){var t;return Promise.race([p,new Promise(function(_,rej){t=setTimeout(function(){rej(new Error(label+' timeout'))},ms)})]).then(function(v){clearTimeout(t);return v},function(e){clearTimeout(t);throw e})}
   function allocReq(dev,id,data){
-    var fr=dev.collections[0].featureReports,it=null;
-    for(var i=0;i<fr.length;i++){if(fr[i].reportId===id){it=fr[i].items&&fr[i].items[0];break}}
+    var cols=dev.collections||[],fr,it=null,i,j;
+    for(i=0;i<cols.length&&!it;i++){
+      fr=cols[i].featureReports||[];
+      for(j=0;j<fr.length;j++){if(fr[j].reportId===id){it=fr[j].items&&fr[j].items[0];break}}
+    }
     var max=(it&&it.reportCount)||data.length,out=new Uint8Array(max);
     out.set(data.slice(0,Math.min(data.length,max)));return out}
   function send(id,data){return st.dev.sendFeatureReport(id,Array.isArray(data)?allocReq(st.dev,id,data):data)}
@@ -568,7 +571,7 @@ button:active{transform:scale(.96)}
   });
 
   /* ---- Pad info and pad reset (DS4 SET_TEST_COMMAND 0xa0) ---- */
-  var rstBtn=$('rst-btn'),chkBtn=$('chk-btn'),hidNote=$('hid-note'),resUntil=0;
+  var rstBtn=$('rst-btn'),chkBtn=$('chk-btn'),hidNote=$('hid-note'),resUntil=0,hidBusy=false;
   function hnote(t,cls){hidNote.textContent=t;hidNote.className='hnote'+(cls?' '+cls:'')}
   function showRes(t,cls){hnote(t,cls);resUntil=Date.now()+15000}
   function hx(n){return '0x'+n.toString(16)}
@@ -603,50 +606,75 @@ button:active{transform:scale(.96)}
     st.factory=out.factory;
     return out;
   }
-  function hidReq(){
-    if(!navigator.hid)return 'متصفحك مش بيدعم WebHID. الريست والمعلومات والتاتش يشتغلوا من كروم أو إيدج على كمبيوتر بكابل USB.';
-    if(!st.dev||!st.dev.opened)return 'وصّل الدراع بكابل USB. الريست والمعلومات والتاتش محتاجين الكابل.';
-    if(st.factory===false)return 'الدراع ده مش بيرد على أوامر المصنع. الريست والمعايرة مقفولين عشان الكتابة ممكن تضرّه.';
-    if(st.kind!=='ds4')return 'الدراع متوصل. الريست والتاتش للدراع PS4 بكابل USB، والمعلومات شغالة.';
-    return 'الدراع متوصل بكابل USB. الريست والمعلومات والتاتش جاهزين.';
+  /* one visible status line: connection state first, then the result of a press */
+  function devState(){
+    if(!navigator.hid)return ['الحالة: المتصفح مش بيدعم WebHID. الريست والمعلومات يشتغلوا من كروم أو إيدج على كمبيوتر بكابل USB.','bad'];
+    if(!(st.dev&&st.dev.opened)){
+      var gp=null,i,gl;
+      try{gl=navigator.getGamepads?navigator.getGamepads():[];for(i=0;i<gl.length;i++){if(gl[i]&&gl[i].connected){gp=gl[i];break}}}catch(e){}
+      if(gp)return ['الحالة: الدراع ظاهر في الصفحة بس لسه مفتوحش لـ WebHID. دوس ريست الدراع واختاره من النافذة اللي هتظهر.','warn'];
+      return ['الحالة: مفيش دراع متوصل. وصّله بكابل USB ودوس ريست الدراع.','warn'];
+    }
+    if(st.factory===false)return ['الحالة: الدراع متوصل بس مش بيرد على أوامر المصنع. الريست والمعايرة مقفولين.','bad'];
+    if(st.kind!=='ds4')return ['الحالة: دراع PS5 متوصل. الريست للدراع PS4 بس، والمعلومات شغالة.','warn'];
+    return ['الحالة: دراع PS4 متوصل بكابل USB • جاهز.','ok'];
   }
   function syncHid(){
-    var noHid=!navigator.hid,noDev=!(st.dev&&st.dev.opened),nofac=st.factory===false,ds5=!!(st.dev&&st.kind!=='ds4');
-    chkBtn.disabled=noHid||noDev;
-    rstBtn.disabled=noHid||noDev||nofac||ds5;
-    if(nofac)btn.disabled=true;else if(!st.busy)btn.disabled=false;
-    if(Date.now()>resUntil)hnote(hidReq(),nofac?'bad':'');
+    chkBtn.disabled=hidBusy;rstBtn.disabled=hidBusy;
+    if(st.factory===false)btn.disabled=true;else if(!st.busy)btn.disabled=false;
+    if(Date.now()>resUntil){var s=devState();hnote(s[0],s[1])}
+  }
+  async function ensureDev(){
+    if(!navigator.hid)throw new Error('nohid');
+    if(st.dev&&st.dev.opened)return st.dev;
+    var l=[],dev=null;
+    try{l=(await navigator.hid.getDevices()).filter(supported)}catch(e){l=[]}
+    if(l.length)dev=l[0];
+    if(!dev){var p=await navigator.hid.requestDevice({filters:FILTERS});dev=(p&&p[0])||null}
+    if(!dev)throw new Error('nodev');
+    await attach(dev);
+    if(!(st.dev&&st.dev.opened))throw new Error('open');
+    return st.dev;
   }
   setInterval(syncHid,1000);
   syncHid();
   rstBtn.addEventListener('click',async function(){
-    if(!(st.dev&&st.dev.opened)){showRes('مفيش دراع متوصل. وصّله بكابل USB وجرّب.','bad');return}
-    if(st.kind!=='ds4'){showRes('الريست ده للدراع PS4 بس.','bad');return}
-    rstBtn.disabled=true;
+    if(hidBusy)return;
+    hidBusy=true;syncHid();
+    showRes('بدور على الدراع...','');
     try{
-      if(st.factory!==true){
-        showRes('بجرّب أوامر المصنع الأول...');
-        var g=await probe();
-        if(!g.factory){showRes('الدراع مش بيرد على أوامر المصنع، مش هبعتله ريست.','bad');return}
-      }
+      await ensureDev();
+      showRes('الدراع متوصل. بتأكد من أوامر المصنع...','');
+      var g=await probe();
+      if(!g.factory)throw new Error('nofactory');
+      showRes('بيبعت الريست...','');
       await send(0xa0,[4,1,0]);
-      showRes('اتبعت الريست. استنى لحظة، الدراع بيرجع يعمل ريستارت لوحده.','ok');
+      showRes('اتبعت الريست ✓ استنى لحظة، الدراع بيرجع يعمل ريستارت لوحده.','ok');
     }catch(e){
-      showRes('الريست فشل. افصل الكابل وشبّكه تاني.','bad');
-    }finally{rstBtn.disabled=false;syncHid()}
+      var m=(e&&e.message)||String(e);
+      if(m==='nohid')showRes('الريست محتاج كروم أو إيدج على كمبيوتر بكابل USB. المتصفح ده مش بيدعم WebHID.','bad');
+      else if(m==='nodev')showRes('مفيش دراع متختار. دوس ريست الدراع تاني واختار الدراع من النافذة.','bad');
+      else if(m==='nofactory')showRes('الدراع مش بيرد على أوامر المصنع، فمش هبعتله ريست.','bad');
+      else showRes('الريست فشل. افصل الكابل وشبّكه تاني وجرّب. (تفاصيل: '+m+')','bad');
+    }finally{hidBusy=false;syncHid()}
   });
   chkBtn.addEventListener('click',async function(){
-    chkBtn.disabled=true;
+    if(hidBusy)return;
+    hidBusy=true;syncHid();
     try{
-      showRes('بقرا معلومات الدراع...');
+      showRes('بدور على الدراع...','');
+      await ensureDev();
+      showRes('بقرا معلومات الدراع...','');
       var g=await probe();
       var noJudge=' • الدراعات المقلّدة بتطلّع نفس القيم دي، فالقراية دي مش اختبار أصالة، ومتحكمش على الدراع بيها.';
       if(g.kind==='ds5')showRes('معلومات الدراع • بناء '+g.build+noJudge,'');
       else if(!g.build)showRes('الدراع مش بيرد على أمر معلومات المصنع، فمفيش قيم تتقرا. المعايرة والريست مقفولين عشان الكتابة ممكن تضرّه.','bad');
       else showRes('معلومات الدراع • بناء '+g.build+' • هارد '+g.hw+' • سوفت '+g.sw+' • بورد '+g.board+(g.factory?'':' • الدراع مش بيرد على أوامر المصنع فالمعايرة والريست مقفولين')+noJudge,'');
     }catch(e){
-      showRes('القراية مكملتش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه.','bad');
-    }finally{chkBtn.disabled=false;syncHid()}
+      var m2=(e&&e.message)||String(e);
+      if(m2==='nodev')showRes('مفيش دراع متختار. دوس معلومات الدراع تاني واختار الدراع من النافذة.','bad');
+      else showRes('القراية مكملتش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه. (تفاصيل: '+m2+')','bad');
+    }finally{hidBusy=false;syncHid()}
   });
 })();
 </script>
