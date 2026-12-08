@@ -131,11 +131,9 @@ button:active{transform:scale(.96)}
 .bat.err{border-color:var(--bad)!important;color:var(--bad)}
 @keyframes permpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,190,40,.7)}50%{box-shadow:0 0 0 10px rgba(255,190,40,0)}}
 .btn{stroke:none}.btn.on{stroke:none}.cap .btn{stroke:#e4eaff}.cap .btn.on{stroke:#fff}
-.tp{stroke:rgba(39,140,255,.45);stroke-width:1.5;stroke-dasharray:5 4;fill:rgba(39,140,255,.05);cursor:crosshair;touch-action:none;transition:fill .12s,stroke .12s}
-.tp.hot{stroke:rgba(39,211,255,.85);stroke-dasharray:none;fill:rgba(39,140,255,.10)}
-.tp.down{stroke:#7ef0ff;stroke-width:2.6;stroke-dasharray:none;fill:rgba(39,211,255,.28)}
-.tp-dot{fill:#7ef0ff;opacity:0;pointer-events:none;filter:drop-shadow(0 0 5px #27d3ff);transition:opacity .12s}
-.tp-trail{fill:#27d3ff;pointer-events:none}
+.tp{cursor:crosshair;touch-action:none}
+.tp-dot{fill:#eaf6ff;opacity:0;pointer-events:none;transition:opacity .12s}
+.tp-trail{fill:#eaf6ff;pointer-events:none}
 .tp-read{position:absolute;left:0;right:0;bottom:8px;padding:0 10px;text-align:center;font-size:11.5px;color:var(--cyan);opacity:.85;pointer-events:none}
 .hnote{color:var(--mut);font-size:11.5px;margin-top:6px;line-height:1.35}
 .hnote.ok{color:var(--ok)}.hnote.warn{color:#ffb020}.hnote.bad{color:var(--bad)}
@@ -214,7 +212,7 @@ button:active{transform:scale(.96)}
     tpTrailTick();
     var p=getPad();
     if(!p){
-      if(!hidTpDraw()){tpPadDown=false;paintTp()}
+      if(!hidTpDraw()){tpPadDown=false;paintTp();if(!(window.__hidTp&&window.__hidTp.on)&&!tpHot)tpDotEl.style.opacity='0'}
       if(lastOn||!$('status').className){$('status').className='status';$('stxt').textContent='مستني الدراع';if(!(window.__hidTp&&window.__hidTp.seen))$('hint').style.display='';$('pad-name').style.display='none';lastOn=false}
     }else{
       lastOn=true;
@@ -259,11 +257,11 @@ button:active{transform:scale(.96)}
   var tpG=document.createElementNS(NS,'g');tpG.setAttribute('pointer-events','none');svgEl.appendChild(tpG);
   var TPN=12,tpDots=[],tpTrail=[],ti;
   for(ti=0;ti<TPN;ti++){var tpc=document.createElementNS(NS,'circle');tpc.setAttribute('class','tp-trail');tpc.setAttribute('opacity','0');tpc.setAttribute('cx','0');tpc.setAttribute('cy','0');tpc.setAttribute('r','1');tpG.appendChild(tpc);tpDots.push(tpc)}
-  var tpDotEl=document.createElementNS(NS,'circle');tpDotEl.setAttribute('class','tp-dot');tpDotEl.setAttribute('cx','0');tpDotEl.setAttribute('cy','0');tpDotEl.setAttribute('r','4.2');tpG.appendChild(tpDotEl);
+  var tpDotEl=document.createElementNS(NS,'circle');tpDotEl.setAttribute('class','tp-dot');tpDotEl.setAttribute('cx','0');tpDotEl.setAttribute('cy','0');tpDotEl.setAttribute('r','4.6');tpG.appendChild(tpDotEl);
   var tpHot=false,tpDownMouse=false,tpPadDown=false;
   function tpClamp(v,a,b){return v<a?a:(v>b?b:v)}
-  function tpCls(){var d=tpDownMouse||tpPadDown;return 'btn'+(d?' on':'')+' tp'+(tpHot?' hot':'')+(d?' down':'')}
-  function paintTp(){if(tpEl)tpEl.setAttribute('class',tpCls())}
+  /* the zone keeps the plain drawing look at all times: only the dot moves */
+  function paintTp(){if(tpEl)tpEl.setAttribute('class','btn tp')}
   function tpShow(x,y){tpDotEl.setAttribute('cx',x.toFixed(2));tpDotEl.setAttribute('cy',y.toFixed(2));tpDotEl.style.opacity='1'}
   function hidTpDraw(){
     var ht=window.__hidTp;
