@@ -69,10 +69,18 @@ function send(p,name){
   window.open('https://wa.me/'+p+'?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');
   $('who').hidden=true;
 }
+function paint(c,on){
+  if(!c)return;
+  c.classList.toggle('sel',on);
+  var b=c.querySelector('.pick');
+  if(b){b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML='<i>'+(on?'\u2713':'+')+'</i>'+(on?'\u062a\u0645':'\u0627\u0637\u0644\u0628')}
+}
 $('grid').addEventListener('click',function(e){
   var c=e.target.closest('.card');if(!c)return;
   var g=games.find(function(x){return String(x.id)===c.dataset.id});if(!g)return;
-  if(e.target.closest('.pick')){var k=String(g.id);sel.has(k)?sel.delete(k):sel.set(k,g);c.classList.toggle('sel');render();return}
+  if(e.target.closest('.pick')){var k=String(g.id),was=sel.has(k);
+    if(was)sel.delete(k);else sel.set(k,g);
+    paint(c,!was);cart();return}
   if(e.target.closest('.pic')){$('mimg').src=img(g);$('mimg').alt=g.name;$('mcap').textContent=g.name;$('modal').hidden=false}
 });
 $('grid').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('pic')){e.preventDefault();e.target.click()}});
@@ -83,7 +91,9 @@ $('reset').onclick=function(){$('q').value='';query='';cat='الكل';$('clearQ'
 $('cartClear').onclick=function(){sel.clear();render()};
 $('cartSend').onclick=function(){$('who').hidden=!$('who').hidden};
 $('cartToggle').onclick=function(){var l=$('cartList');l.hidden=!l.hidden;this.setAttribute('aria-expanded',!l.hidden)};
-$('cartList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');if(b){sel.delete(b.dataset.rm);render()}});
+$('cartList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');
+  if(b){var id=b.dataset.rm;sel.delete(id);
+    var card=document.querySelector('.card[data-id="'+id+'"]');paint(card,false);cart()}});
 $('who').addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.dataset.p,b.dataset.n)});
 $('modal').onclick=function(e){if(e.target!==$('mimg'))this.hidden=true};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('modal').hidden=true});
