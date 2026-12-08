@@ -35,7 +35,7 @@ function render(){
   $('result').textContent=list.length+' لعبة';
   $('empty').hidden=list.length>0;
   $('grid').innerHTML=list.map(function(g){var on=sel.has(String(g.id));
-    return'<article class="card'+(on?' sel':'')+'" data-id="'+g.id+'"><a class="pic" role="button" tabindex="0" aria-label="تكبير صورة '+esc(g.name)+'"><img loading="lazy" src="'+esc(img(g))+'" alt="'+esc(g.name)+'"><span class="cat">'+esc(g.category)+'</span><span class="plat">'+esc(g.platform)+'</span></a><div class="body"><h3 class="title">'+esc(g.name)+'</h3><button class="pick" aria-pressed="'+on+'"><i>'+(on?'✓':'+')+'</i>'+(on?'تم':'اطلب')+'</button></div></article>'}).join('');
+    return'<article class="card'+(on?' sel':'')+'" data-id="'+g.id+'"><a class="pic" role="button" tabindex="0" aria-label="تكبير صورة '+esc(g.name)+'"><img loading="lazy" src="'+esc(img(g))+'" alt="'+esc(g.name)+'"></a><div class="body"><span class="cat">'+esc(g.category)+'</span><h3 class="title">'+esc(g.name)+'</h3><button class="pick" aria-pressed="'+on+'"><i>'+(on?'✓':'+')+'</i>'+(on?'تم':'اطلب')+'</button></div></article>'}).join('');
   observe();
   var hc=$('heroCount');hc.textContent=games.length+'+';
   if(!$('stack').children.length&&games.length)hero();

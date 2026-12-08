@@ -72,7 +72,7 @@ h2{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.1}
 .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .pic img{transform:scale(1.1)}
 .pic::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(11,8,22,.85))}
-.cat{position:absolute;z-index:2;top:10px;inset-inline-start:10px;padding:3px 12px;border-radius:999px;background:rgba(11,8,22,.75);backdrop-filter:blur(6px);font-size:12px;font-weight:800;color:var(--te)}
+.cat{align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 9px;border-radius:999px;background:rgba(20,224,196,.13);font-size:11px;font-weight:800;color:var(--te)}
 .plat{position:absolute;z-index:2;top:10px;inset-inline-end:10px;padding:3px 10px;border-radius:8px;background:var(--pu);font-family:'Bungee';font-size:11px}
 .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px}
 .title{font-size:15px;font-weight:800;line-height:1.35;min-height:2.7em;direction:ltr;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -122,8 +122,16 @@ footer{border-top:1px solid var(--line);background:rgba(11,8,22,.8);padding:34px
  .title{font-size:9px;line-height:1.25;min-height:2.5em;letter-spacing:0}
  .pick{padding:4px;border-radius:6px;gap:2px;font-size:9px}
  .pick i{width:12px;height:12px;font-size:9px}
- .cat,.plat{font-size:6px;padding:1px 3px;top:3px}
- .cat{inset-inline-end:3px}.plat{inset-inline-start:3px;top:auto;bottom:3px}
+ .cat{font-size:8px;padding:1px 5px}
+ .cart{bottom:8px;inset-inline:8px;padding:8px;border-radius:16px;max-height:42vh;overflow:auto}
+ .cart-row{gap:6px}
+ .cart-info{font-size:13px}
+ .cnum{min-width:26px;height:26px;font-size:13px}
+ .cart-list{max-height:84px;margin-top:6px}
+ .cart-list div{font-size:12px;padding:4px 8px}
+ .who{margin-top:6px;gap:6px}
+ .who-t{font-size:12px}
+ .who button{padding:9px;border-radius:10px;font-size:14px}
  .top{gap:10px}.bt{font-size:15px}.logo{width:38px;height:38px}
  .cart-row .link{order:3;width:100%;text-align:center}
 }
