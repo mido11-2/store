@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html manifest="index.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0614">
+<title>Yousef Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-dots"></div>
+
+<div class="topbar">
+  <a class="brand" href="index.html"><span class="diamond"></span><span class="brand-name">YOUSEF STORE</span></a>
+  <span class="badge" id="badge">NO PS4</span>
+</div>
+<div class="hairline"></div>
+
+<div class="wrap">
+
+  <div class="card">
+    <a class="ring-link" id="startLink" href="g2all/index.html" title="Tap to start">
+      <svg class="ring" viewBox="0 0 200 200" width="190" height="190" aria-hidden="true">
+        <circle class="ring-track" cx="100" cy="100" r="84"></circle>
+        <circle class="ring-fill" id="ringFill" cx="100" cy="100" r="84" transform="rotate(-90 100 100)"></circle>
+      </svg>
+      <span class="ring-center"><span id="pct">0</span><span class="pct-sign">%</span></span>
+    </a>
+
+    <p class="status" id="status">Only for PS4 with Firmware 5.05 and 6.72 and 7.00 to 14.02</p>
+    <p class="hint" id="hint">اضغط على الدايرة للبدء &middot; Tap the ring to start</p>
+
+    <div class="pills">
+      <button class="pill" type="button" onclick="ysRefresh()">REFRESH</button>
+      <button class="pill pill-solid" type="button" onclick="ysResetRefresh()">RESET &amp; REFRESH</button>
+    </div>
+  </div>
+
+  <div class="manual">
+    <p class="manual-title">اختيار النظام يدوياً</p>
+    <div class="chips">
+      <a class="chip chip-auto" href="g2all/index.html">من 5 الى 14.02<span class="chip-sub">تلقائي</span></a>
+      <a class="chip" href="505/index.html">5.05 v2.5</a>
+      <a class="chip" href="672goldhen/index.html">6.72 GoldHEN</a>
+      <a class="chip" href="672/index.html">6.72 v3.0</a>
+      <a class="chip" href="900goldhen/index.html">9.00 GoldHEN</a>
+      <a class="chip" href="900v3/index.html">9.00 v3.0</a>
+      <a class="chip chip-quiet" href="restore/index.html">Restore Host</a>
+    </div>
+  </div>
+
+  <div class="promo" dir="rtl">
+    <h2>يوسف ستور .. كل اللي محتاجه لجهازك في مكان واحد</h2>
+    <p>صيانة وتهكير جميع أجهزة البلايستيشن لحد آخر إصدار 14.02</p>
+    <p>تحميل أحدث الألعاب بأفضل الأسعار .. وضمان على شغلنا</p>
+    <p class="promo-cta">كلمنا دلوقتي .. اتصال أو واتساب</p>
+    <p class="promo-links">
+      <a class="promo-phone" href="tel:01555371568">01555371568</a>
+      <a class="promo-wa" href="https://wa.me/201555371568">واتساب</a>
+    </p>
+  </div>
+
+</div>
+
+<div class="foot">YOUSEF STORE</div>
+
+<script>
+(function () {
+  var R = 84;
+  var C = 2 * Math.PI * R;
+  var fill = document.getElementById('ringFill');
+  var pct = document.getElementById('pct');
+  var badge = document.getElementById('badge');
+  var hint = document.getElementById('hint');
+  var link = document.getElementById('startLink');
+  var going = false;
+
+  if (fill) {
+    fill.style.strokeDasharray = C;
+    fill.style.strokeDashoffset = C;
+  }
+
+  function setPct(p) {
+    if (fill) { fill.style.strokeDashoffset = C * (1 - p); }
+    if (pct) { pct.innerHTML = String(Math.round(p * 100)); }
+  }
+
+  var m = (navigator.userAgent || '').match(/PlayStation\s*4[\/ ]([0-9.]+)/i);
+  if (m && badge) {
+    badge.innerHTML = 'PS4 ' + m[1];
+    badge.className = 'badge badge-on';
+  }
+
+  var raf = window.requestAnimationFrame || window.webkitRequestAnimationFrame;
+
+  function start(e) {
+    if (going) { return; }
+    going = true;
+    if (e && e.preventDefault) { e.preventDefault(); }
+    if (hint) { hint.innerHTML = 'جاري التحميل ..'; }
+    var t0 = 0;
+    var dur = 900;
+    function tick(now) {
+      if (!t0) { t0 = now; }
+      var p = (now - t0) / dur;
+      if (p > 1) { p = 1; }
+      setPct(p);
+      if (p < 1) {
+        if (raf) { raf(tick); } else { setTimeout(function () { tick(now + 60); }, 60); }
+      } else {
+        window.location.href = 'g2all/index.html';
+      }
+    }
+    if (raf) { raf(tick); } else { setPct(1); window.location.href = 'g2all/index.html'; }
+  }
+
+  if (link) {
+    link.onclick = start;
+  }
+
+  window.ysRefresh = function () {
+    try { location.reload(true); } catch (e) { location.reload(); }
+  };
+
+  window.ysResetRefresh = function () {
+    try { if (window.applicationCache && applicationCache.update) { applicationCache.update(); } } catch (e) {}
+    try { if (window.localStorage) { localStorage.clear(); } } catch (e) {}
+    try { if (window.sessionStorage) { sessionStorage.clear(); } } catch (e) {}
+    try {
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (keys) {
+          for (var i = 0; i < keys.length; i++) { caches['delete'](keys[i]); }
+        });
+      }
+    } catch (e) {}
+    setTimeout(function () {
+      location.replace(location.pathname + '?r=' + (new Date()).getTime());
+    }, 200);
+  };
+})();
+</script>
+</body>
+</html>

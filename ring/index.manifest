@@ -1,0 +1,10 @@
+CACHE MANIFEST
+# v3 yousef-store
+
+CACHE:
+index.html
+style.css
+img.jpg
+
+NETWORK:
+*
