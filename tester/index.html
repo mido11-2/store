@@ -80,7 +80,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;an
 .calgo:disabled{opacity:.55;cursor:wait;transform:none}
 .warn{color:#ffb020;font-size:11.5px;margin-top:8px;line-height:1.4}
 .note{color:var(--mut);font-size:12px;margin-top:8px}
-.sticks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sticks{display:grid;grid-template-columns:1fr 1fr;gap:6px;direction:ltr}
 .sbox{text-align:center}
 .pos{position:relative;width:148px;height:148px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle,#0a1030,#0e1738);border:1px solid var(--line)}
 .pos:before,.pos:after{content:"";position:absolute;background:#233063}
@@ -160,7 +160,6 @@ button:active{transform:scale(.96)}
     <p class="big" id="cal-msg">وصّل الدراع بكابل USB ودوس الزرار.</p>
     <div class="prog"><div id="cal-bar"></div></div>
     <div class="btns" style="margin-top:8px"><button class="calgo" id="cal-btn">معايرة المركز</button></div>
-    <p class="warn">⚠ بتكتب في ذاكرة الدراع، جرّب على دراع احتياطي الأول. USB فقط، كروم أو إيدج. PS4 وPS5.</p>
   </section>
   <section class="panel p-drift">
     <h2>حركة العصيان</h2>
