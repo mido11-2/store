@@ -1,0 +1,24 @@
+/* ============================================================
+   site-extra.css — إضافات صغيرة على ستايل الموقع الأصلي
+   (عشان عناصر مخفية بالـ hidden تفضل مخفية فعلًا)
+   ============================================================ */
+[hidden] {
+  display: none !important;
+}
+
+/* زر "رجوع" لما يبقى لينك مش زرار */
+a.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+/* حقول الترتيب جوه الجدول تبقى بنفس ستايل الفورم الغامق */
+.table-wrap input[type="number"] {
+  background: #0b1220;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 8px;
+}

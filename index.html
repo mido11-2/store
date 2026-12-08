@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yousef Store | PS4 Games</title>
+    <meta name="description" content="مكتبة ألعاب PS4 من Yousef Store. اختار لعبتك واطلبها على WhatsApp." />
+    <!-- لو عايز ترجع الإعلانات (Monetag) وGoogle Analytics بتوع الموقع القديم، شيل التعليق عن السطور دي:
+    <meta name="monetag" content="8c5b75f78f6ff77e727cd02b276b48ae" />
+    <script>(function(s){s.dataset.zone='11969602',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T2CD2TLK2G"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-T2CD2TLK2G');</script>
+    -->
+
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/site-extra.css" />
+  </head>
+  <body>
+    <div class="app" dir="rtl">
+      <header class="header">
+        <button class="brand" id="brandBtn" aria-label="Yousef Store">
+          <span class="brand-mark">🎮</span>
+          <span class="brand-copy">
+            <strong>Yousef Store</strong>
+            <small>PLAY • CHOOSE • ENJOY</small>
+          </span>
+        </button>
+
+        <nav class="header-nav" aria-label="التنقل">
+          <button id="navGames">الألعاب</button>
+          <a href="#contact">تواصل</a>
+        </nav>
+
+        <label class="search-box desktop-search-box">
+          <span class="search-icon">⌕</span>
+          <input class="search" id="searchInput" type="search" placeholder="ابحث عن لعبة..." aria-label="البحث عن لعبة" />
+          <button type="button" class="clear-search" id="clearSearch" aria-label="مسح البحث" hidden>×</button>
+        </label>
+
+      </header>
+
+
+      <main>
+        <section class="hero" aria-label="Yousef Store">
+          <div class="hero-glow hero-glow-one"></div>
+          <div class="hero-glow hero-glow-two"></div>
+          <div class="hero-content">
+            <span class="eyebrow"><span class="eyebrow-dot"></span>مكتبة ألعاب PS4</span>
+            <h2>لعبتك الجاية<span> مستنياك 🎮</span></h2>
+            <p>اختار لعبتك، شوف التفاصيل، واطلبها مباشرة من خلال WhatsApp. تجربة بسيطة وسريعة من أول البحث لحد الطلب.</p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="browseBtn">تصفح الألعاب <span>←</span></button>
+              <div class="hero-trust">
+                <strong id="heroCount">0+</strong>
+                <span>لعبة متاحة</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="hero-orbit hero-orbit-one"></div>
+            <div class="hero-orbit hero-orbit-two"></div>
+            <div class="controller">
+              <span class="controller-cross">✦</span>
+              <span class="controller-dot controller-dot-one"></span>
+              <span class="controller-dot controller-dot-two"></span>
+              <span class="controller-line"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="catalog-section" id="games">
+          <div class="catalog-heading">
+            <div>
+              <span class="section-kicker">GAME LIBRARY</span>
+              <h2>كل الألعاب</h2>
+            </div>
+            <span class="results-count" id="resultsCount">0 لعبة</span>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="تصنيفات الألعاب" id="filterBar"></div>
+
+          <div class="games-grid" id="gamesGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <div>🔎</div>
+            <h3>مش لاقيين اللعبة دي</h3>
+            <p>جرّب اسم تاني أو اختار تصنيف مختلف.</p>
+            <button class="primary-btn" id="showAllBtn">عرض كل الألعاب</button>
+          </div>
+        </section>
+      </main>
+
+      <div class="bulk-order-bar" id="bulkBar" dir="rtl" hidden>
+        <div class="bulk-order-summary">
+          <strong id="bulkCount">🛒 0 لعبة مختارة</strong>
+          <button type="button" class="bulk-clear-btn" id="bulkClear">إلغاء الاختيار</button>
+        </div>
+        <button type="button" class="bulk-order-btn" id="bulkOrderBtn" aria-expanded="false">إرسال الطلب عبر WhatsApp</button>
+        <div class="bulk-order-options" id="bulkOptions" hidden>
+          <div class="bulk-order-options-title">اختار الشخص اللي هتبعتله الطلب</div>
+          <button type="button" data-person="ميدو"><span>✆</span>ميدو</button>
+          <button type="button" data-person="يوسف"><span>✆</span>يوسف</button>
+        </div>
+      </div>
+
+      <footer class="footer" id="contact">
+        <div class="footer-brand">
+          <div class="footer-logo">🎮</div>
+          <div>
+            <strong>Yousef Store</strong>
+            <span>Premium PS4 Games Library</span>
+          </div>
+        </div>
+        <div class="footer-note"><span>⚡</span>اختار لعبتك واطلبها بسهولة عبر WhatsApp</div>
+        <div class="footer-bottom">
+          <span>© 2026 Yousef Store</span>
+          <a href="https://wa.me/201555371568">تواصل معنا</a>
+        </div>
+      </footer>
+
+      <button class="scroll-top" id="scrollTop" aria-label="العودة للأعلى">↑</button>
+    </div>
+
+    <button type="button" class="mobile-search-trigger" id="mobileSearchTrigger" aria-label="فتح البحث" aria-expanded="false">⌕</button>
+
+    <div class="floating-search-panel" id="floatingSearch" dir="rtl" hidden>
+      <input class="search" id="searchInputMobile" type="search" placeholder="ابحث عن لعبة..." aria-label="البحث عن لعبة" />
+      <button type="button" id="clearSearchMobile" aria-label="مسح البحث" hidden>×</button>
+    </div>
+
+    <script src="assets/supabase.js"></script>
+    <script src="assets/config.js"></script>
+    <script src="assets/games-data.js"></script>
+    <script src="assets/store.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

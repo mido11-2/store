@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Yousef Store | لوحة التحكم</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/site-extra.css" />
+  </head>
+  <body>
+    <!-- ====== شاشة الدخول ====== -->
+    <main class="admin-page admin-login-page" id="loginScreen">
+      <div class="admin-login-bg-glow glow-one"></div>
+      <div class="admin-login-bg-glow glow-two"></div>
+
+      <section class="admin-login admin-login-card">
+        <a class="back-btn login-back" href="index.html">← العودة للموقع</a>
+
+        <div class="login-brand">
+          <div class="login-logo-wrap">
+            <img src="assets/logo.png" alt="Yousef Store" onerror="this.style.display='none'" />
+            <span>🎮</span>
+          </div>
+          <div>
+            <div class="login-brand-name">YOUSEF <b>STORE</b></div>
+            <div class="login-brand-sub">ADMIN CONTROL PANEL</div>
+          </div>
+        </div>
+
+        <div class="login-heading">
+          <span class="login-lock">🔐</span>
+          <div>
+            <h1>دخول الإدارة</h1>
+            <p>سجّل دخولك لإدارة الألعاب والمحتوى</p>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <label class="login-field">
+            <span>البريد الإلكتروني</span>
+            <div class="login-input-wrap">
+              <span>✉️</span>
+              <input id="emailInput" type="email" placeholder="admin@example.com" autocomplete="email" required />
+            </div>
+          </label>
+
+          <label class="login-field">
+            <span>كلمة المرور</span>
+            <div class="login-input-wrap">
+              <span>🔒</span>
+              <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" id="passwordToggle">👁️</button>
+            </div>
+          </label>
+
+          <button class="login-submit" id="loginSubmit">
+            <span>دخول إلى لوحة التحكم</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="admin-error login-error" id="loginError" hidden>⚠️ </div>
+        <div class="login-security">🛡️ اتصال آمن • صلاحيات الإدارة محمية</div>
+      </section>
+    </main>
+
+    <!-- ====== لوحة التحكم ====== -->
+    <main class="admin-page" id="dashboard" hidden>
+      <section class="admin-panel wide">
+        <div class="admin-topbar">
+          <div>
+            <a class="back-btn" href="index.html">← الموقع</a>
+            <h1>Dashboard</h1>
+          </div>
+          <button class="logout-btn" id="logoutBtn">تسجيل خروج</button>
+        </div>
+
+        <div class="admin-stats">
+          <div><strong id="statGames">0</strong><span>الألعاب</span></div>
+          <div><strong>∞</strong><span>إدارة المحتوى</span></div>
+          <div><strong>🟢</strong><span>Database</span></div>
+        </div>
+
+        <div class="admin-toolbar">
+          <button class="primary-btn" id="importBtn">استيراد الألعاب الحالية</button>
+          <input id="adminSearch" placeholder="ابحث عن لعبة..." />
+        </div>
+
+        <form class="game-form" id="gameForm">
+          <h2 id="formTitle">إضافة لعبة</h2>
+
+          <input id="nameInput" placeholder="اسم اللعبة" required />
+
+          <div class="image-upload-field">
+            <label class="file-label">
+              <span>📷 اختيار صورة اللعبة</span>
+              <input id="imageInput" type="file" accept="image/*" />
+            </label>
+            <small id="fileName">PNG / JPG / WEBP — بحد أقصى 5MB</small>
+            <img class="upload-preview" id="imagePreview" alt="معاينة الصورة" hidden />
+          </div>
+
+          <input id="platformInput" placeholder="Platform" value="PS4" />
+          <input id="categoryInput" placeholder="Category" value="أخرى" />
+
+          <fieldset class="whatsapp-options-field" style="border: 1px solid #334155; border-radius: 10px; padding: 12px; margin: 12px 0">
+            <legend>اختيارات الطلب عبر واتساب</legend>
+            <div id="whatsappOptionsBox"></div>
+          </fieldset>
+
+          <label class="field-label">
+            ترتيب اللعبة
+            <input id="orderInput" type="number" min="0" value="0" />
+          </label>
+
+          <label class="check-row">
+            <input id="featuredInput" type="checkbox" />
+            ⭐ لعبة مميزة
+          </label>
+
+          <label class="check-row">
+            <input id="visibleInput" type="checkbox" checked />
+            👁️ إظهار اللعبة على الموقع
+          </label>
+
+          <div class="form-buttons">
+            <button class="primary-btn" id="saveBtn" type="submit">حفظ اللعبة</button>
+            <button type="button" id="cancelEditBtn">إلغاء</button>
+          </div>
+        </form>
+
+        <div class="admin-message" id="adminMessage" hidden></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>اللعبة</th>
+                <th>Platform</th>
+                <th>Category</th>
+                <th>ترتيب</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="gamesTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/supabase.js"></script>
+    <script src="assets/config.js"></script>
+    <script src="assets/games-data.js"></script>
+    <script src="assets/store.js"></script>
+    <script src="assets/admin.js"></script>
+  </body>
+</html>
