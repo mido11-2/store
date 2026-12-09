@@ -137,6 +137,7 @@ button:active{transform:scale(.96)}
 .tp-read{position:absolute;left:0;right:0;bottom:8px;padding:0 10px;text-align:center;font-size:11.5px;color:var(--cyan);opacity:.85;pointer-events:none}
 .hnote{color:var(--mut);font-size:11.5px;margin-top:6px;line-height:1.35}
 .hnote.ok{color:var(--ok)}.hnote.warn{color:#ffb020}.hnote.bad{color:var(--bad)}
+.hnote .det{display:block;direction:ltr;text-align:left;font-size:10.5px;line-height:1.3;margin-top:2px;opacity:.9;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .mini{margin-top:4px;padding:4px 10px;font-size:11.5px;border-radius:10px;flex:none}
 .mini:disabled{opacity:.5;cursor:not-allowed;transform:none;border-color:var(--line);box-shadow:none}
 </style>
@@ -571,9 +572,14 @@ button:active{transform:scale(.96)}
   });
 
   /* ---- Pad info and pad reset (DS4 SET_TEST_COMMAND 0xa0) ---- */
-  var rstBtn=$('rst-btn'),chkBtn=$('chk-btn'),hidNote=$('hid-note'),resUntil=0,hidBusy=false;
+  var rstBtn=$('rst-btn'),chkBtn=$('chk-btn'),hidNote=$('hid-note'),resUntil=0,hidBusy=false,rstWait=false;
   function hnote(t,cls){hidNote.textContent=t;hidNote.className='hnote'+(cls?' '+cls:'')}
-  function showRes(t,cls){hnote(t,cls);resUntil=Date.now()+15000}
+  function showRes(t,cls,detail){
+    hnote(t,cls);
+    if(detail){var d=document.createElement('span');d.className='det';d.dir='ltr';d.textContent=detail;hidNote.appendChild(d)}
+    if(narrow())hidNote.style.display='block';
+    resUntil=Date.now()+15000}
+  function narrow(){try{return window.matchMedia('(max-width:820px)').matches}catch(e){return false}}
   function hx(n){return '0x'+n.toString(16)}
   function boardModel(hw){
     var a=hw>>8;
@@ -608,6 +614,7 @@ button:active{transform:scale(.96)}
   }
   /* one visible status line: connection state first, then the result of a press */
   function devState(){
+    if(rstWait)return ['الحالة: الدراع بيعمل ريستارت... مستني يفصل ويرجع.','warn'];
     if(!navigator.hid)return ['الحالة: المتصفح مش بيدعم WebHID. الريست والمعلومات يشتغلوا من كروم أو إيدج على كمبيوتر بكابل USB.','bad'];
     if(!(st.dev&&st.dev.opened)){
       var gp=null,i,gl;
@@ -622,7 +629,7 @@ button:active{transform:scale(.96)}
   function syncHid(){
     chkBtn.disabled=hidBusy;rstBtn.disabled=hidBusy;
     if(st.factory===false)btn.disabled=true;else if(!st.busy)btn.disabled=false;
-    if(Date.now()>resUntil){var s=devState();hnote(s[0],s[1])}
+    if(Date.now()>resUntil){var s=devState();hnote(s[0],s[1]);hidNote.style.display=narrow()?'none':''}
   }
   async function ensureDev(){
     if(!navigator.hid)throw new Error('nohid');
@@ -638,25 +645,62 @@ button:active{transform:scale(.96)}
   }
   setInterval(syncHid,1000);
   syncHid();
+  /* الدراع بيسقط من الـUSB في نفس لحظة ما الريست ينزل، والسقوط ده هو علامة النجاح.
+     بنستنى السقوط وبعدين بنستنى الجهاز يرجع ويبعت بيانات تاني. */
+  async function padList(){try{return (await navigator.hid.getDevices()).filter(supported)}catch(e){return []}}
+  function padLeft(old,list){
+    if(!old)return true;
+    if(!old.opened)return true;
+    if(st.dev!==old)return true;
+    for(var i=0;i<list.length;i++)if(list[i]===old)return false;
+    return true;
+  }
+  async function answers(dev){
+    try{await withTimeout(attach(dev),3000,'open')}catch(e){return false}
+    var t0=Date.now();
+    while(Date.now()-t0<2500){if(st.len>0)return true;await sleep(150)}
+    try{await withTimeout(probe(),3000,'probe');return true}catch(e){return st.len>0}
+  }
+  async function waitBack(old,ms){
+    var t0=Date.now(),left=false,back=false,list=[],i;
+    while(Date.now()-t0<ms){
+      await sleep(250);
+      list=await padList();
+      if(!left){left=padLeft(old,list);if(!left)continue}
+      for(i=0;i<list.length;i++){
+        if(list[i]===old)continue;
+        back=true;
+        if(await answers(list[i]))return {left:true,back:true,answered:true};
+      }
+    }
+    return {left:left,back:back,answered:false};
+  }
   rstBtn.addEventListener('click',async function(){
     if(hidBusy)return;
-    hidBusy=true;syncHid();
+    hidBusy=true;rstWait=true;syncHid();
     showRes('بدور على الدراع...','');
     try{
-      await ensureDev();
+      var old=await ensureDev();
       showRes('الدراع متوصل. بتأكد من أوامر المصنع...','');
       var g=await probe();
       if(!g.factory)throw new Error('nofactory');
       showRes('بيبعت الريست...','');
-      await send(0xa0,[4,1,0]);
-      showRes('اتبعت الريست ✓ استنى لحظة، الدراع بيرجع يعمل ريستارت لوحده.','ok');
+      var we=null;
+      try{await send(0xa0,[4,1,0])}catch(e){we=e}
+      showRes('اتبعت الريست. مستني الدراع يفصل ويرجع...','warn');
+      var r=await waitBack(old,we?6000:8000);
+      if(r.left&&r.back&&r.answered)showRes('تم الريست ✓ الدراع فصل ورجع تاني وجاهز.','ok');
+      else if(r.left&&r.back)showRes('الدراع فصل ورجع بعد الريست بس لسه مش بيبعت بيانات. استنى لحظة أو افصل الكابل وشبّكه.','warn');
+      else if(r.left)showRes('الدراع فصل بعد الريست بس لسه مارجعش. افصل الكابل واستنى ثانية وشبّكه تاني.','warn');
+      else if(we)throw we;
+      else showRes('الريست اتبعت بس الدراع مافصلش، يعني غالباً ماخدش الأمر. افصل الكابل وشبّكه وجرّب تاني.','warn');
     }catch(e){
       var m=(e&&e.message)||String(e);
       if(m==='nohid')showRes('الريست محتاج كروم أو إيدج على كمبيوتر بكابل USB. المتصفح ده مش بيدعم WebHID.','bad');
       else if(m==='nodev')showRes('مفيش دراع متختار. دوس ريست الدراع تاني واختار الدراع من النافذة.','bad');
       else if(m==='nofactory')showRes('الدراع مش بيرد على أوامر المصنع، فمش هبعتله ريست.','bad');
-      else showRes('الريست فشل. افصل الكابل وشبّكه تاني وجرّب. (تفاصيل: '+m+')','bad');
-    }finally{hidBusy=false;syncHid()}
+      else showRes('الريست فشل. افصل الكابل وشبّكه تاني وجرّب.','bad',(m&&m!=='undefined')?m:'');
+    }finally{rstWait=false;hidBusy=false;syncHid()}
   });
   chkBtn.addEventListener('click',async function(){
     if(hidBusy)return;
@@ -673,7 +717,7 @@ button:active{transform:scale(.96)}
     }catch(e){
       var m2=(e&&e.message)||String(e);
       if(m2==='nodev')showRes('مفيش دراع متختار. دوس معلومات الدراع تاني واختار الدراع من النافذة.','bad');
-      else showRes('القراية مكملتش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه. (تفاصيل: '+m2+')','bad');
+      else showRes('القراية مكملتش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه.','bad',m2);
     }finally{hidBusy=false;syncHid()}
   });
 })();
