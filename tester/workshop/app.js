@@ -449,9 +449,9 @@ function viewPrices() {
     '<section class="panel" style="flex:1">' +
       '<div class="ph"><h2>قايمة الأسعار</h2><span class="tag" id="pcnt"></span><span class="sp"></span>' +
         '<span class="tag">التعديل بيتحفظ لوحده</span></div>' +
-      '<div class="scroll"><table class="tight"><thead><tr><th>القطعة</th><th>التصنيف</th><th style="width:140px">السعر (ج.م)</th><th style="width:90px"></th></tr></thead>' +
+      '<div class="scroll"><table class="tight"><thead><tr><th>القطعة</th><th>التصنيف</th><th style="width:140px">السعر (ج.م)</th><th style="width:160px"></th></tr></thead>' +
         '<tbody id="ptb"></tbody></table></div>' +
-      '<div class="pnote">الأسعار دي اللي بتتسحب منها القطع في كل ذراع. لو غيّرت سعر هنا، الدراعات الجديدة بتاخده، والدراعات القديمة بتفضل بسعرها وقت ما اتسجلت.</div>' +
+      '<div class="pnote">الترتيب اللي شايفه هنا هو ترتيب الأزرار في شاشة الورشة، والتصنيف بيجمع الأزرار تحت بعض. الأسعار دي اللي بتتسحب منها القطع في كل ذراع. لو غيّرت سعر هنا، الدراعات الجديدة بتاخده، والدراعات القديمة بتفضل بسعرها وقت ما اتسجلت.</div>' +
     '</section>';
 
   function paint() {
@@ -463,7 +463,7 @@ function viewPrices() {
         '<td><input class="pin" data-f="name" value="' + esc(x.name) + '" style="width:100%;border:1px solid transparent;background:transparent;color:#eaf0ff;font:inherit;font-size:14px;padding:4px 6px;border-radius:7px"></td>' +
         '<td><input class="pin" data-f="cat" value="' + esc(x.cat || '') + '" style="width:100%;border:1px solid transparent;background:transparent;color:#8f9bc4;font:inherit;font-size:13px;padding:4px 6px;border-radius:7px"></td>' +
         '<td><input class="pin" data-f="price" type="number" min="0" step="5" value="' + (+x.price || 0) + '" style="width:110px;border:1px solid #233063;border-radius:8px;background:rgba(8,14,36,.9);color:#eaf0ff;font:inherit;font-size:14px;font-weight:700;padding:5px 8px;text-align:center"></td>' +
-        '<td class="right"><button class="btn sm danger" data-delp="' + x.id + '">حذف</button></td>' +
+        '<td class="right" style="white-space:nowrap"><button class="btn sm" data-up="' + x.id + '" title="فوق">▲</button> <button class="btn sm" data-dn="' + x.id + '" title="تحت">▼</button> <button class="btn sm danger" data-delp="' + x.id + '">حذف</button></td>' +
       '</tr>';
     }).join('') || '<tr><td colspan="4"><div class="empty">مفيش قطع</div></td></tr>';
 
@@ -478,6 +478,12 @@ function viewPrices() {
         save();
       });
     });
+    $$('#ptb [data-up]').forEach(function (b) {
+      b.addEventListener('click', function () { movePrice(b.getAttribute('data-up'), -1); });
+    });
+    $$('#ptb [data-dn]').forEach(function (b) {
+      b.addEventListener('click', function () { movePrice(b.getAttribute('data-dn'), 1); });
+    });
     $$('#ptb [data-delp]').forEach(function (b) {
       b.addEventListener('click', function () {
         var id = b.getAttribute('data-delp');
@@ -488,6 +494,16 @@ function viewPrices() {
         toast('اتحذفت من القايمة');
       });
     });
+  }
+
+  function movePrice(id, dir) {
+    var i = -1;
+    for (var k = 0; k < state.prices.length; k++) { if (state.prices[k].id === id) { i = k; break; } }
+    if (i < 0) return;
+    var j = i + dir;
+    if (j < 0 || j >= state.prices.length) return;
+    var t = state.prices[i]; state.prices[i] = state.prices[j]; state.prices[j] = t;
+    save(); paint();
   }
 
   $('#pq').addEventListener('input', paint);
