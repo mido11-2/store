@@ -230,7 +230,7 @@ function openCustomer(c) {
       '</div>' +
     '</div>' +
     '<div class="mf">' +
-      (isNew ? '' : '<button class="btn danger sm" id="c-del">حذف العميل وكل أجهزته</button>') +
+      (isNew ? '' : '<button class="btn danger sm" id="c-del">حذف العميل وكل دراعاته</button>') +
       '<span style="flex:1"></span>' +
       '<button class="btn ghost" data-close="1">إلغاء</button>' +
       '<button class="btn pri" id="c-save">حفظ</button>' +
@@ -248,11 +248,11 @@ function openCustomer(c) {
     save(); closeModal(); paintHeader();
     if (isNew) location.hash = '#/customer/' + data.id;
     else route();
-    toast(isNew ? 'العميل اتضاف — ضيف أجهزته دلوقتي' : 'البيانات اتحدثت');
+    toast(isNew ? 'العميل اتضاف — ضيف دراعاته دلوقتي' : 'البيانات اتحدثت');
   });
 
   if (!isNew) $('#c-del').addEventListener('click', function () {
-    if (!confirm('تحذف «' + data.name + '» وكل أجهزته؟ مفيش رجوع.')) return;
+    if (!confirm('تحذف «' + data.name + '» وكل دراعاته؟ مفيش رجوع.')) return;
     state.customers = state.customers.filter(function (x) { return x.id !== data.id; });
     save(); closeModal(); location.hash = '#/customers'; paintHeader(); route();
     toast('العميل اتحذف');
