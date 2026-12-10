@@ -160,8 +160,9 @@ button:active{transform:scale(.96)}
 /* ---------- كارت الورشة ---------- */
 .p-work{grid-area:work;padding:11px 12px;justify-content:flex-start;gap:5px}
 .p-work h2{margin-bottom:2px}
-.p-work h2 .ws-go{margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--cyan);text-decoration:none;white-space:nowrap;
-  border:1px solid rgba(39,211,255,.4);border-radius:8px;padding:2px 8px;line-height:1.5;background:rgba(39,211,255,.08)}
+.p-work h2 .ws-go{margin-inline-start:auto;font-size:10.5px;font-weight:700;color:var(--mut);text-decoration:none;white-space:nowrap;
+  border:1px solid var(--line);border-radius:7px;padding:1px 7px;line-height:1.6;background:rgba(255,255,255,.03)}
+.p-work h2 .ws-go:hover{color:var(--cyan);border-color:rgba(39,211,255,.45)}
 .ws-body{display:flex;flex-direction:column;gap:5px;min-height:0}
 .p-work select,.p-work input{font:inherit;font-size:12.5px;color:var(--tx);background:#0a1030;border:1px solid var(--line);
   border-radius:9px;padding:0 8px;min-width:0;width:100%;height:29px;line-height:27px}
@@ -184,6 +185,14 @@ button:active{transform:scale(.96)}
 .ws-empty,.ws-msg{font-size:11.5px;color:var(--mut);line-height:1.55}
 .ws-empty a{color:var(--cyan)}
 .ws-lock{display:grid;grid-template-columns:1fr auto;gap:5px}
+.ws-row{display:grid;grid-template-columns:1fr 29px;gap:5px;align-items:center}
+.ws-plus{width:29px;padding:0;font-weight:800;color:var(--cyan);background:rgba(39,211,255,.12);border-color:rgba(39,211,255,.45)}
+.ws-add{display:grid;grid-template-columns:1fr auto auto;gap:5px;align-items:center}
+.ws-add button{padding:0 8px}
+.ws-x{background:none;border:0;color:var(--bad);font-size:16px;width:22px;padding:0;line-height:1}
+.ws-man{font-size:10.5px;color:var(--amber);font-weight:800}
+.ws-man[hidden]{display:none}
+.chipman{font-size:9.5px;font-weight:800;color:var(--amber);border:1px solid rgba(255,176,32,.5);border-radius:6px;padding:0 4px;margin-inline-start:4px}
 </style></head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
@@ -191,7 +200,6 @@ button:active{transform:scale(.96)}
 <header>
   <div class="brand"><svg viewBox="0 0 120 120" aria-label="Yousef Store logo"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27d3ff"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#7a3dff"/></linearGradient><linearGradient id="lw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b9d8ff"/></linearGradient><radialGradient id="lb" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#1c2a78"/><stop offset="1" stop-color="#0a1033"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#lb)" stroke="url(#lg)" stroke-width="4.500"/><circle cx="60" cy="60" r="49" fill="none" stroke="#27d3ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 5"/><g transform="translate(0 8)"><path d="M36 48 C27 48 21 57 17.500 73 C15 86 18 93 25 93 C32 93 36 84 42 80.500 C47 77.500 52 77.500 60 77.500 C68 77.500 73 77.500 78 80.500 C84 84 88 93 95 93 C102 93 105 86 102.500 73 C99 57 93 48 84 48 C74 46 66 46 60 46 C54 46 46 46 36 48 Z" fill="url(#lg)"/><path d="M36 50 C29 51 24.500 58 21.500 72" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.500" stroke-linecap="round"/><g fill="#0a1033"><rect x="31" y="60" width="13" height="4.500" rx="1.500"/><rect x="35.200" y="55.800" width="4.500" height="13" rx="1.500"/><circle cx="85" cy="56" r="3.200"/><circle cx="85" cy="70" r="3.200"/><circle cx="78" cy="63" r="3.200"/><circle cx="92" cy="63" r="3.200"/></g></g><g stroke="url(#lw)" stroke-width="9" stroke-linecap="round" fill="none"><path d="M44 19 L60 40"/><path d="M76 19 L60 40"/><path d="M60 40 V58"/></g></svg><div class="wm"><b>YOUSEF</b><span>STORE</span></div></div>
   <div class="title">اختبر دراع البلايستيشن <em>في ثواني</em></div>
-  <a href="workshop/" style="text-decoration:none;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:10px;border:1px solid rgba(39,211,255,.55);background:rgba(39,211,255,.12);color:#eaf0ff;font:inherit;font-size:13.5px;font-weight:800;white-space:nowrap">الورشة</a>
   <div class="hdr-r"><div class="bat link" id="bat" role="button" tabindex="0" title="ده مستوى الشحن بس، مش صحة البطارية"><svg viewBox="0 0 28 14" width="28" height="14"><rect x="0.8" y="0.8" width="23" height="12.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="4.5" width="2.2" height="5" rx="1" fill="currentColor"/><rect id="bat-fill" x="2.5" y="2.5" width="0" height="9" rx="1.6" fill="#2ee59d"/><path id="bat-bolt" d="M13 2.5 L8.500 8 H12 L11 11.500 L16 6 H12.500 Z" fill="#fff" style="display:none"/></svg><span id="bat-tx">اربط أول دراع (مرة واحدة بس)</span></div><button id="chg-btn" style="display:none;padding:6px 12px;font-size:12px;white-space:nowrap">فحص الشحن</button><div class="status" id="status"><i></i><span id="stxt">مستني الدراع</span></div></div>
 </header>
 <div class="main">
@@ -224,7 +232,7 @@ button:active{transform:scale(.96)}
     <p class="note">دوس لآخره، لازم توصل 100%.</p>
   </section>
   <section class="panel p-work" id="ws-card">
-    <h2 id="ws-h">الورشة <a class="ws-go" href="workshop/">اللوحة</a></h2>
+    <h2 id="ws-h">الورشة <a class="ws-go" href="workshop/">الأسعار</a></h2>
     <div class="ws-body" id="ws-body"></div>
   </section>
   <section class="panel p-buzz">
@@ -772,20 +780,40 @@ button:active{transform:scale(.96)}
   var body = document.getElementById('ws-body');
   if (!card || !body) return;
 
-  var data = null, unlocked = false, custId = '', padId = '', drafts = {}, first = true;
+  var data = null, unlocked = false, custId = '', padId = '', drafts = {}, first = true, addMode = null, typed = '', manual = false;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function money(n) { n = Math.round((+n || 0) * 100) / 100; return n.toLocaleString('en-US'); }
+  function norm(s) { return String(s == null ? '' : s).replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function padTotal(p) { return (p.parts || []).reduce(function (a, x) { return a + (+x.price || 0) * (+x.qty || 0); }, 0) + (+p.labour || 0); }
   function readData() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return (o && o.customers) ? o : null; } catch (e) { return null; } }
   function readDrafts() { try { var o = JSON.parse(localStorage.getItem(DKEY) || '{}'); return (o && o.byPad) ? o.byPad : {}; } catch (e) { return {}; } }
   function saveDrafts() { try { localStorage.setItem(DKEY, JSON.stringify({ byPad: drafts })); } catch (e) { } }
   function readLast() { try { return JSON.parse(localStorage.getItem(LKEY) || '{}') || {}; } catch (e) { return {}; } }
   function saveLast() { try { localStorage.setItem(LKEY, JSON.stringify({ custId: custId, padId: padId })); } catch (e) { } }
+  function writeStore(st) { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; } }
   function cust() { return data ? (data.customers.filter(function (c) { return c.id === custId; })[0] || null) : null; }
   function pad() { var c = cust(); return c ? (c.pads.filter(function (p) { return p.id === padId; })[0] || null) : null; }
-  function listOf(id) { return (data && data.prices ? data.prices : []).filter(function (x) { return x.id === id; })[0] || null; }
+  function prices() { return (data && data.prices) ? data.prices : []; }
   function padLabel(p, i) { return (p.type || 'دراع') + ' · ' + (p.serial ? p.serial : '#' + (i + 1)); }
+  var STOP = { 'غيرت': 1, 'غير': 1, 'شلت': 1, 'شيل': 1, 'ركبت': 1, 'صلحت': 1, 'ظبطت': 1, 'عملت': 1, 'جبت': 1, 'فيه': 1, 'فى': 1, 'من': 1, 'على': 1, 'و': 1, 'ال': 1, 'دراع': 1, 'الدراع': 1 };
+  function toks(s) { return norm(s).replace(/[()،,.+\/\-]/g, ' ').split(' ').filter(function (t) { return t.length >= 3 && !STOP[t]; }); }
+  function match(name) {
+    var n = norm(name);
+    if (!n) return null;
+    var list = prices(), i;
+    for (i = 0; i < list.length; i++) if (norm(list[i].name) === n) return list[i];
+    var want = toks(name);
+    if (!want.length) return null;
+    var best = null, bestScore = 0;
+    for (i = 0; i < list.length; i++) {
+      var have = norm(list[i].name);
+      var hit = want.filter(function (t) { return have.indexOf(t) >= 0; }).length;
+      var score = hit / want.length;
+      if (score > bestScore) { bestScore = score; best = list[i]; }
+    }
+    return bestScore >= 0.6 ? best : null;
+  }
 
   function flash(msg, err) {
     var f = document.getElementById('ws-flash');
@@ -793,7 +821,7 @@ button:active{transform:scale(.96)}
     f.textContent = msg;
     f.className = 'ws-flash on' + (err ? ' bad' : '');
     clearTimeout(flash._t);
-    flash._t = setTimeout(function () { f.className = 'ws-flash'; }, 2200);
+    flash._t = setTimeout(function () { f.className = 'ws-flash'; }, 2400);
   }
 
   /* ---------- locked ---------- */
@@ -806,8 +834,7 @@ button:active{transform:scale(.96)}
       '<p class="ws-msg" id="ws-msg">الورشة مقفولة بكود — اكتبه عشان تشوف العملاء.</p>';
     var pin = document.getElementById('ws-pin');
     function go() {
-      var v = pin.value.trim();
-      if (window.WS_LOCK && WS_LOCK.verify(v)) { unlocked = true; render(); }
+      if (window.WS_LOCK && WS_LOCK.verify(pin.value.trim())) { unlocked = true; render(); }
       else { document.getElementById('ws-msg').textContent = 'الكود غلط'; pin.value = ''; pin.focus(); }
     }
     document.getElementById('ws-unlock').addEventListener('click', go);
@@ -817,94 +844,179 @@ button:active{transform:scale(.96)}
   /* ---------- normal ---------- */
   function render() {
     if (window.WS_LOCK && WS_LOCK.has() && !unlocked) return renderLock();
-
     data = readData();
     drafts = readDrafts();
-
-    if (!data || !data.customers.length) {
-      body.innerHTML = '<p class="ws-empty">مفيش عملاء لسه — ضيفهم من <a href="workshop/">لوحة الورشة</a>.</p>';
-      return;
-    }
-
+    var list = data ? data.customers : [];
     var ls = readLast();
+
     if (first) {
-      if (ls.custId && data.customers.some(function (c) { return c.id === ls.custId; })) custId = ls.custId;
+      if (ls.custId && list.some(function (c) { return c.id === ls.custId; })) custId = ls.custId;
       first = false;
     }
-    if (!custId || !data.customers.some(function (c) { return c.id === custId; })) {
-      custId = (ls.custId && data.customers.some(function (c) { return c.id === ls.custId; })) ? ls.custId : data.customers[0].id;
+    if (!custId || !list.some(function (c) { return c.id === custId; })) {
+      custId = (ls.custId && list.some(function (c) { return c.id === ls.custId; })) ? ls.custId : (list[0] ? list[0].id : '');
       padId = '';
     }
     var c = cust();
-    var pads = c.pads || [];
+    var pads = c ? (c.pads || []) : [];
     if (!padId || !pads.some(function (p) { return p.id === padId; })) {
       padId = (ls.padId && pads.some(function (p) { return p.id === ls.padId; })) ? ls.padId : (pads[0] ? pads[0].id : '');
     }
 
-    var prices = data.prices || [];
-    var html =
-      '<div class="ws-2">' +
-        '<select id="ws-cust" title="العميل">' + data.customers.map(function (x) {
-          return '<option value="' + esc(x.id) + '"' + (x.id === custId ? ' selected' : '') + '>' + esc(x.name) + '</option>';
-        }).join('') + '</select>' +
-        '<select id="ws-pad" title="الدراع">' + (pads.length ? pads.map(function (p, i) {
-          return '<option value="' + esc(p.id) + '"' + (p.id === padId ? ' selected' : '') + '>' + esc(padLabel(p, i)) + '</option>';
-        }).join('') : '<option value="">مفيش دراعات</option>') + '</select>' +
-      '</div>';
-
-    if (pads.length) {
-      html +=
-        '<select id="ws-item" title="القطعة">' + (prices.length ? prices.map(function (x) {
-          return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>';
-        }).join('') : '<option value="">مفيش قطع في القايمة</option>') + '</select>' +
-        '<div class="ws-3">' +
-          '<input id="ws-price" type="number" min="0" step="5" title="سعر القطعة" value="' + (+((prices[0] || {}).price) || 0) + '">' +
-          '<input id="ws-qty" type="number" min="1" step="1" value="1" title="العدد">' +
-          '<button id="ws-add">إضافة</button>' +
-        '</div>';
+    var html = '';
+    if (addMode === 'cust' || !list.length) {
+      html += '<div class="ws-add"><input id="ws-newc" placeholder="اسم العميل الجديد" value="' + esc(addMode === 'cust' ? typed : '') + '">' +
+        '<button id="ws-okc">حفظ</button>' + (list.length ? '<button class="ws-x" id="ws-cancel">×</button>' : '') + '</div>';
     } else {
-      html += '<p class="ws-empty">العميل ده مفيش له دراعات لسه — ضيفها من <a href="workshop/">لوحة الورشة</a>.</p>';
+      html += '<div class="ws-row"><select id="ws-cust" title="العميل">' + list.map(function (x) {
+        return '<option value="' + esc(x.id) + '"' + (x.id === custId ? ' selected' : '') + '>' + esc(x.name) + '</option>';
+      }).join('') + '</select><button class="ws-plus" id="ws-addcust" title="عميل جديد">+</button></div>';
     }
 
-    html +=
-      '<div class="ws-list" id="ws-list"></div>' +
+    if (c && (addMode === 'pad' || pads.length)) {
+      if (addMode === 'pad') {
+        html += '<div class="ws-add"><input id="ws-newp" placeholder="سيريال أو نوع الدراع (اختياري)" value="' + esc(typed) + '">' +
+          '<button id="ws-okp">حفظ</button><button class="ws-x" id="ws-cancel2">×</button></div>';
+      } else {
+        html += '<div class="ws-row"><select id="ws-pad" title="الدراع">' + pads.map(function (p, i) {
+          return '<option value="' + esc(p.id) + '"' + (p.id === padId ? ' selected' : '') + '>' + esc(padLabel(p, i)) + '</option>';
+        }).join('') + '</select><button class="ws-plus" id="ws-addpad" title="دراع جديد">+</button></div>';
+      }
+    } else if (c && !pads.length) {
+      html += '<div class="ws-add"><button id="ws-addpad2" style="width:100%">+ دراع جديد للعميل ده</button></div>';
+    }
+
+    if (pad()) {
+      html += '<input id="ws-part" list="ws-prices" placeholder="أو اكتب اللي غيرته" value="' + esc(typed) + '" autocomplete="off">' +
+        '<datalist id="ws-prices">' + prices().map(function (x) { return '<option value="' + esc(x.name) + '">'; }).join('') + '</datalist>' +
+        '<div class="ws-3">' +
+          '<input id="ws-price" type="number" min="0" step="5" title="السعر" value="' + (+((prices()[0] || {}).price) || 0) + '">' +
+          '<input id="ws-qty" type="number" min="1" step="1" value="1" title="العدد">' +
+          '<button id="ws-add">إضافة</button>' +
+        '</div>' +
+        '<span class="ws-man" id="ws-man" hidden>سعر يدوي</span>';
+    }
+
+    html += '<div class="ws-list" id="ws-list"></div>' +
       '<span class="ws-flash" id="ws-flash"></span>' +
       '<div class="ws-foot">' +
         '<span class="ws-t">إجمالي الدراع <b id="ws-tot">0</b> ج.م</span>' +
-        (pads.length ? '<button class="ws-save" id="ws-save">حفظ على الدراع</button>' : '') +
+        (pad() ? '<button class="ws-save" id="ws-save">حفظ على الدراع</button>' : '') +
       '</div>';
 
     body.innerHTML = html;
-
-    if (pads.length) {
-      var selC = document.getElementById('ws-cust');
-      var selP = document.getElementById('ws-pad');
-      var selI = document.getElementById('ws-item');
-      selC.addEventListener('change', function () { custId = selC.value; padId = ''; saveLast(); render(); });
-      selP.addEventListener('change', function () { padId = selP.value; saveLast(); paintList(); });
-      selI.addEventListener('change', function () {
-        var it = listOf(selI.value);
-        if (it) document.getElementById('ws-price').value = +it.price || 0;
-      });
-      document.getElementById('ws-add').addEventListener('click', addPart);
-      document.getElementById('ws-save').addEventListener('click', commit);
-      var pr = document.getElementById('ws-price');
-      pr.addEventListener('keydown', function (e) { if (e.key === 'Enter') addPart(); });
-    }
+    bind(list, pads);
     paintList();
   }
 
+  function bind(list, pads) {
+    var c = document.getElementById('ws-cust');
+    if (c) c.addEventListener('change', function () { custId = c.value; padId = ''; saveLast(); render(); });
+
+    var ap = document.getElementById('ws-pad');
+    if (ap) ap.addEventListener('change', function () { padId = ap.value; saveLast(); render(); });
+
+    var ac = document.getElementById('ws-addcust');
+    if (ac) ac.addEventListener('click', function () { addMode = 'cust'; typed = ''; render(); focus('ws-newc'); });
+    var okc = document.getElementById('ws-okc');
+    if (okc) okc.addEventListener('click', addCustomer);
+    var nc = document.getElementById('ws-newc');
+    if (nc) nc.addEventListener('keydown', function (e) { if (e.key === 'Enter') addCustomer(); });
+
+    var apb = document.getElementById('ws-addpad');
+    if (apb) apb.addEventListener('click', function () { addMode = 'pad'; typed = ''; render(); focus('ws-newp'); });
+    var ap2 = document.getElementById('ws-addpad2');
+    if (ap2) ap2.addEventListener('click', function () { addMode = 'pad'; typed = ''; render(); focus('ws-newp'); });
+    var okp = document.getElementById('ws-okp');
+    if (okp) okp.addEventListener('click', addPad);
+    var np = document.getElementById('ws-newp');
+    if (np) np.addEventListener('keydown', function (e) { if (e.key === 'Enter') addPad(); });
+
+    var cn = document.getElementById('ws-cancel');
+    if (cn) cn.addEventListener('click', function () { addMode = null; typed = ''; render(); });
+    var cn2 = document.getElementById('ws-cancel2');
+    if (cn2) cn2.addEventListener('click', function () { addMode = null; typed = ''; render(); });
+
+    var part = document.getElementById('ws-part');
+    if (part) {
+      part.addEventListener('input', function () {
+        typed = part.value;
+        var m = match(typed);
+        if (m) { document.getElementById('ws-price').value = +m.price || 0; manual = false; }
+        else manual = true;
+        paintManual();
+      });
+      part.addEventListener('keydown', function (e) { if (e.key === 'Enter') addPart(); });
+    }
+    var pr = document.getElementById('ws-price');
+    if (pr) {
+      pr.addEventListener('input', function () {
+        var m = match(typed);
+        manual = !m || (+pr.value !== +m.price);
+        paintManual();
+      });
+      pr.addEventListener('keydown', function (e) { if (e.key === 'Enter') addPart(); });
+    }
+    var ad = document.getElementById('ws-add');
+    if (ad) ad.addEventListener('click', addPart);
+    var sv = document.getElementById('ws-save');
+    if (sv) sv.addEventListener('click', commit);
+  }
+
+  function focus(id) { var e = document.getElementById(id); if (e) setTimeout(function () { e.focus(); }, 40); }
+
+  function paintManual() {
+    var b = document.getElementById('ws-man');
+    if (b) b.hidden = !manual;
+  }
+
+  function addCustomer() {
+    var v = document.getElementById('ws-newc').value.trim();
+    if (!v) { flash('اكتب اسم العميل', true); return; }
+    var st = readData() || { v: 2, prices: [], customers: [], meta: {} };
+    st.prices = st.prices && st.prices.length ? st.prices : [];
+    st.meta = st.meta || {};
+    var id = 'c-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    st.customers.unshift({ id: id, name: v, phone: '', note: '', pads: [], created: Date.now(), updated: Date.now() });
+    st.meta.updated = Date.now();
+    if (!writeStore(st)) { flash('مش قادر أحفظ', true); return; }
+    data = st; custId = id; padId = ''; addMode = null; typed = ''; saveLast(); render(); flash('العميل اتضاف ✓');
+  }
+
+  function addPad() {
+    var v = document.getElementById('ws-newp').value.trim();
+    var st = readData();
+    if (!st) { flash('مفيش بيانات', true); return; }
+    var c = st.customers.filter(function (x) { return x.id === custId; })[0];
+    if (!c) { flash('العميل مش موجود', true); return; }
+    var id = 'p-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    c.pads = c.pads || [];
+    c.pads.unshift({ id: id, type: 'DualShock 4', serial: v, fault: '', status: 'فحص', labour: 0, parts: [], notes: '', created: Date.now(), updated: Date.now() });
+    c.updated = Date.now();
+    st.meta = st.meta || {}; st.meta.updated = Date.now();
+    if (!writeStore(st)) { flash('مش قادر أحفظ', true); return; }
+    data = st; padId = id; addMode = null; typed = ''; saveLast(); render(); flash('الدراع اتضاف ✓');
+  }
+
   function addPart() {
-    var selI = document.getElementById('ws-item');
-    if (!selI || !selI.value) { flash('مفيش قطعة مختارة', true); return; }
-    var it = listOf(selI.value);
-    if (!it) { flash('القطعة مش في القايمة', true); return; }
+    var p = pad();
+    if (!p) { flash('اختار العميل والدراع الأول', true); return; }
+    var name = (document.getElementById('ws-part').value || '').trim();
+    if (!name) { flash('اكتب اللي غيرته أو اختاره من القايمة', true); return; }
+    var m = match(name);
     var price = +document.getElementById('ws-price').value;
     var qty = Math.max(1, +document.getElementById('ws-qty').value || 1);
-    if (!(price >= 0)) price = +it.price || 0;
-    drafts[padId] = (drafts[padId] || []).concat([{ pid: it.id, name: it.name, list: +it.price || 0, price: price, qty: qty }]);
+    if (!(price >= 0)) price = m ? (+m.price || 0) : 0;
+    drafts[padId] = (drafts[padId] || []).concat([{
+      pid: m ? m.id : null, name: m ? m.name : name, list: m ? (+m.price || 0) : price, price: price, qty: qty, manual: !m
+    }]);
     saveDrafts();
-    document.getElementById('ws-qty').value = 1;
+    typed = '';
+    var partEl = document.getElementById('ws-part');
+    if (partEl) partEl.value = '';
+    var q = document.getElementById('ws-qty');
+    if (q) q.value = 1;
+    manual = false; paintManual();
     paintList();
     flash('اتضافت — لسه متحفظتش');
   }
@@ -914,7 +1026,8 @@ button:active{transform:scale(.96)}
     var box = document.getElementById('ws-list');
     if (box) {
       box.innerHTML = d.length ? d.map(function (x, i) {
-        return '<div class="ws-it"><span>' + esc(x.name) + ' <b>×' + (+x.qty || 1) + '</b></span>' +
+        var tag = x.manual ? '<span class="chipman">يدوي</span>' : ((+x.price !== +x.list) ? '<span class="chipman">معدّل</span>' : '');
+        return '<div class="ws-it"><span>' + esc(x.name) + ' <b>×' + (+x.qty || 1) + '</b>' + tag + '</span>' +
           '<span>' + money((+x.price || 0) * (+x.qty || 1)) + '</span>' +
           '<button class="x" data-i="' + i + '" title="شيل">×</button></div>';
       }).join('') : '';
@@ -922,8 +1035,7 @@ button:active{transform:scale(.96)}
         b.addEventListener('click', function () {
           var i = +b.getAttribute('data-i');
           drafts[padId] = (drafts[padId] || []).filter(function (x, k) { return k !== i; });
-          saveDrafts();
-          paintList();
+          saveDrafts(); paintList();
         });
       });
     }
@@ -948,8 +1060,7 @@ button:active{transform:scale(.96)}
     c.updated = Date.now();
     st.meta = st.meta || {};
     st.meta.updated = Date.now();
-    try { localStorage.setItem(KEY, JSON.stringify(st)); }
-    catch (e) { flash('مش قادر أحفظ', true); return; }
+    if (!writeStore(st)) { flash('مش قادر أحفظ', true); return; }
     drafts[padId] = [];
     saveDrafts();
     data = st;
@@ -957,17 +1068,12 @@ button:active{transform:scale(.96)}
     flash('اتحفظ على الدراع ✓');
   }
 
-  window.addEventListener('storage', function (e) {
-    if (e.key === KEY || e.key === DKEY) render();
-  });
-
-  head.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') return;
-    card.classList.toggle('open');
-  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === DKEY) render(); });
+  head.addEventListener('click', function (e) { if (e.target.tagName === 'A') return; card.classList.toggle('open'); });
 
   render();
 })();
+
 </script>
 </body>
 </html>
