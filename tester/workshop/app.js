@@ -122,7 +122,7 @@ function viewCustomers() {
       '<div class="ph"><h2>العملاء</h2><span class="tag" id="cnt"></span><span class="sp"></span>' +
         '<button class="btn sm ghost" id="btn-exp2">تصدير نسخة</button></div>' +
       '<div class="scroll"><table id="tbl"><thead><tr>' +
-        '<th>العميل</th><th>الموبايل</th><th>أجهزة</th><th>شغال</th><th>الإجمالي</th><th>آخر حركة</th><th></th>' +
+        '<th>العميل</th><th>الموبايل</th><th>دراعات</th><th>شغال</th><th>الإجمالي</th><th>آخر حركة</th><th></th>' +
       '</tr></thead><tbody id="tb"></tbody></table></div>' +
     '</section>';
 
@@ -150,7 +150,7 @@ function paintRows() {
   $('#cnt').textContent = list.length + ' من ' + state.customers.length;
   if (!list.length) {
     tb.innerHTML = '<tr><td colspan="7"><div class="empty"><b>' + (state.customers.length ? 'مفيش نتايج للبحث ده' : 'لسه مفيش عملاء') + '</b>' +
-      (state.customers.length ? 'جرّب اسم تاني أو امسح البحث.' : 'دوس «+ عميل جديد» وابدأ تسجّل أول جهاز.') + '</div></td></tr>';
+      (state.customers.length ? 'جرّب اسم تاني أو امسح البحث.' : 'دوس «+ عميل جديد» وابدأ تسجّل أول ذراع.') + '</div></td></tr>';
     return;
   }
   tb.innerHTML = list.map(function (c) {
@@ -182,13 +182,13 @@ function viewCustomer(id) {
         '<button class="btn sm ghost" id="btn-back">→ العملاء</button>' +
         '<div class="nm"><b>' + esc(c.name) + '</b><span>' + esc(c.phone || 'مفيش رقم') + '</span></div>' +
         '<button class="btn sm ghost" id="btn-editcust">تعديل البيانات</button>' +
-        '<div class="tot"><b>' + money(custTotal(c)) + '</b><span>إجمالي ' + c.pads.length + ' جهاز · ' + open + ' شغال</span></div>' +
+        '<div class="tot"><b>' + money(custTotal(c)) + '</b><span>إجمالي ' + c.pads.length + ' ذراع · ' + open + ' شغال</span></div>' +
       '</div>' +
-      '<div class="ph" style="padding-top:0"><h2>أجهزة العميل</h2><span class="tag">' + c.pads.length + '</span><span class="sp"></span>' +
-        '<button class="btn pri sm" id="btn-newpad">+ جهاز جديد</button></div>' +
+      '<div class="ph" style="padding-top:0"><h2>دراعات العميل</h2><span class="tag">' + c.pads.length + '</span><span class="sp"></span>' +
+        '<button class="btn pri sm" id="btn-newpad">+ ذراع جديد</button></div>' +
       '<div class="scroll" style="padding-bottom:12px">' +
         (c.pads.length ? '<div class="pads">' + c.pads.map(padCard).join('') + '</div>'
-          : '<div class="empty"><b>مفيش أجهزة للعميل ده</b>دوس «+ جهاز جديد» وسجّل أول جهاز.</div>') +
+          : '<div class="empty"><b>مفيش دراعات للعميل ده</b>دوس «+ ذراع جديد» وسجّل أول ذراع.</div>') +
       '</div>' +
     '</section>';
 
@@ -203,7 +203,7 @@ function viewCustomer(id) {
 function padCard(p) {
   var n = (p.parts || []).length;
   return '<div class="pcard" data-pad="' + p.id + '">' +
-    '<div class="t"><b>' + esc(p.type || 'جهاز') + '</b>' + chip(p.status) + '</div>' +
+    '<div class="t"><b>' + esc(p.type || 'ذراع') + '</b>' + chip(p.status) + '</div>' +
     '<div class="s">' + esc(p.serial || 'بدون سيريال') + '</div>' +
     '<div class="f">' + esc(p.fault || 'مفيش عطل متسجل') + '</div>' +
     '<div class="b"><span class="p">' + money(padTotal(p)) + '<i>ج.م</i></span>' +
@@ -225,8 +225,8 @@ function openCustomer(c) {
           '<div class="field"><label>اسم العميل</label><input id="c-name" value="' + esc(data.name) + '" placeholder="مثال: أحمد سيد"></div>' +
           '<div class="field"><label>الموبايل</label><input id="c-phone" value="' + esc(data.phone) + '" placeholder="01xxxxxxxxx" inputmode="tel"></div>' +
         '</div>' +
-        '<div class="field"><label>ملاحظة عن العميل (اختياري)</label><input id="c-note" value="' + esc(data.note) + '" placeholder="مثال: بيجيب أجهزة كتير — بيحب يتصل قبل ما ييجي"></div>' +
-        (isNew ? '' : '<div class="pnote" style="padding:0">الأجهزة المسجلة: ' + data.pads.length + ' · إجمالي ' + money(custTotal(data)) + ' ج.م</div>') +
+        '<div class="field"><label>ملاحظة عن العميل (اختياري)</label><input id="c-note" value="' + esc(data.note) + '" placeholder="مثال: بيجيب دراعات كتير — بيحب يتصل قبل ما ييجي"></div>' +
+        (isNew ? '' : '<div class="pnote" style="padding:0">الدراعات المسجلة: ' + data.pads.length + ' · إجمالي ' + money(custTotal(data)) + ' ج.م</div>') +
       '</div>' +
     '</div>' +
     '<div class="mf">' +
@@ -288,7 +288,7 @@ function paintPadModal() {
   }).join('');
 
   var body =
-    '<div class="mh"><b>' + (st.isNew ? 'جهاز جديد' : 'تعديل الجهاز') + '</b>' +
+    '<div class="mh"><b>' + (st.isNew ? 'ذراع جديد' : 'تعديل الذراع') + '</b>' +
       '<span style="font-size:13px;color:#8f9bc4">· ' + esc(custName(st.custId)) + '</span>' +
       '<span style="flex:1"></span>' +
       '<span style="font-size:12.5px;color:#8f9bc4">' + (st.isNew ? '' : 'آخر تعديل ' + dstr(p.updated)) + '</span>' +
@@ -296,11 +296,11 @@ function paintPadModal() {
     '<div class="mb">' +
       '<div>' +
         '<div class="row3">' +
-          '<div class="field"><label>نوع الجهاز</label>' +
+          '<div class="field"><label>نوع الذراع</label>' +
             '<select id="p-type">' + ['DualShock 4', 'DualSense', 'DualShock 3', 'أخرى'].map(function (t) {
               return '<option' + (p.type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></div>' +
           '<div class="field"><label>السيريال / رقم مميز</label><input id="p-serial" value="' + esc(p.serial) + '" placeholder="SN 4C-9E21"></div>' +
-          '<div class="field"><label>مصنعية الجهاز ده (ج.م)</label><input id="p-labour" type="number" min="0" step="10" value="' + (+p.labour || 0) + '"></div>' +
+          '<div class="field"><label>مصنعية الذراع ده (ج.م)</label><input id="p-labour" type="number" min="0" step="10" value="' + (+p.labour || 0) + '"></div>' +
         '</div>' +
         '<div class="field"><label>العطل زي ما قال العميل</label><textarea id="p-fault" style="min-height:56px">' + esc(p.fault) + '</textarea></div>' +
         '<div class="field"><label>الحالة</label><div class="steps" id="p-status">' +
@@ -320,21 +320,21 @@ function paintPadModal() {
       '</div>' +
 
       '<div>' +
-        '<div class="field"><label>ملاحظات فنية (تتسجل مع الجهاز)</label>' +
+        '<div class="field"><label>ملاحظات فنية (تتسجل مع الذراع)</label>' +
           '<textarea id="p-notes" style="min-height:96px">' + esc(p.notes) + '</textarea></div>' +
         '<div class="bill">' +
           '<div class="l"><span>قطع الغيار</span><b id="b-parts">0</b></div>' +
           '<div class="l"><span>المصنعية</span><b id="b-lab">0</b></div>' +
-          '<div class="l tot"><span>إجمالي الجهاز</span><b id="b-tot">0</b></div>' +
+          '<div class="l tot"><span>إجمالي الذراع</span><b id="b-tot">0</b></div>' +
         '</div>' +
-        '<div class="pnote" style="padding:10px 2px 0;line-height:1.6">السعر بيتحسب من القطع + المصنعية. لو غيّرت سعر قطعة هنا، بيتغيّر للجهاز ده بس وبيفضل عليه علامة «معدّل».</div>' +
+        '<div class="pnote" style="padding:10px 2px 0;line-height:1.6">السعر بيتحسب من القطع + المصنعية. لو غيّرت سعر قطعة هنا، بيتغيّر للذراع ده بس وبيفضل عليه علامة «معدّل».</div>' +
       '</div>' +
     '</div>' +
     '<div class="mf">' +
-      (st.isNew ? '' : '<button class="btn danger sm" id="p-del">حذف الجهاز</button>') +
+      (st.isNew ? '' : '<button class="btn danger sm" id="p-del">حذف الذراع</button>') +
       '<span style="flex:1"></span>' +
       '<button class="btn ghost" data-close="1">إلغاء</button>' +
-      '<button class="btn pri" id="p-save">حفظ الجهاز</button>' +
+      '<button class="btn pri" id="p-save">حفظ الذراع</button>' +
     '</div>';
 
   showModal(body, 'wide');
@@ -424,16 +424,16 @@ function bindPad() {
     }
     c.updated = Date.now();
     save(); closeModal(); route(); paintHeader();
-    toast(editing.isNew ? 'الجهاز اتضاف للعميل' : 'الجهاز اتحفظ');
+    toast(editing.isNew ? 'الذراع اتضاف للعميل' : 'الذراع اتحفظ');
   });
 
   if (!editing.isNew) $('#p-del').addEventListener('click', function () {
-    if (!confirm('تحذف الجهاز ده؟')) return;
+    if (!confirm('تحذف الذراع ده؟')) return;
     var c = state.customers.filter(function (x) { return x.id === editing.custId; })[0];
     c.pads = c.pads.filter(function (x) { return x.id !== p.id; });
     c.updated = Date.now();
     save(); closeModal(); route(); paintHeader();
-    toast('الجهاز اتحذف');
+    toast('الذراع اتحذف');
   });
 }
 
@@ -451,7 +451,7 @@ function viewPrices() {
         '<span class="tag">التعديل بيتحفظ لوحده</span></div>' +
       '<div class="scroll"><table class="tight"><thead><tr><th>القطعة</th><th>التصنيف</th><th style="width:140px">السعر (ج.م)</th><th style="width:90px"></th></tr></thead>' +
         '<tbody id="ptb"></tbody></table></div>' +
-      '<div class="pnote">الأسعار دي اللي بتتسحب منها القطع في كل جهاز. لو غيّرت سعر هنا، الأجهزة الجديدة بتاخده، والأجهزة القديمة بتفضل بسعرها وقت ما اتسجلت.</div>' +
+      '<div class="pnote">الأسعار دي اللي بتتسحب منها القطع في كل ذراع. لو غيّرت سعر هنا، الدراعات الجديدة بتاخده، والدراعات القديمة بتفضل بسعرها وقت ما اتسجلت.</div>' +
     '</section>';
 
   function paint() {
@@ -515,7 +515,7 @@ function backupModal() {
         '</div>' +
         '<div class="bill">' +
           '<div class="l"><span>عملاء</span><b>' + state.customers.length + '</b></div>' +
-          '<div class="l"><span>أجهزة</span><b>' + state.customers.reduce(function (a, c) { return a + c.pads.length; }, 0) + '</b></div>' +
+          '<div class="l"><span>دراعات</span><b>' + state.customers.reduce(function (a, c) { return a + c.pads.length; }, 0) + '</b></div>' +
           '<div class="l"><span>قطع في قايمة الأسعار</span><b>' + state.prices.length + '</b></div>' +
           '<div class="l"><span>آخر تعديل</span><b style="font-size:14px">' + (m.updated ? dstr(m.updated) : '—') + '</b></div>' +
           '<div class="l tot"><span>آخر نسخة نزلت</span><b style="font-size:16px;color:' + (m.exported ? '#2ee59d' : '#ffb020') + '">' +
