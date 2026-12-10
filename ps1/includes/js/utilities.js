@@ -141,7 +141,7 @@ function showJbDoneBanner() {
 
     var title = document.createElement('div');
     title.className = 'jb-done-title';
-    title.textContent = 'تم الجيلبريك';
+    title.textContent = 'تم التهكير';
 
     var sub = document.createElement('div');
     sub.className = 'jb-done-sub';
