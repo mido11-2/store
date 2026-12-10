@@ -1251,7 +1251,7 @@ body.pos-on{overflow:hidden}
 
     pos.innerHTML =
       '<div class="pos-top">' +
-        '<div class="pos-brand"><b>الورشة</b><span>· نقطة بيع</span></div>' +
+        '<div class="pos-brand" id="pos-brand"><b>يوسف ستور</b><span>· نقطة بيع</span></div>' +
         '<div class="pos-search"><input id="pos-q" placeholder="ابحث بالاسم أو الكود" autocomplete="off"><div class="pos-sug" id="pos-sug"></div></div>' +
         '<div class="pos-who">' +
           '<select id="pos-cust" title="العميل">' + list.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === custId ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('') + '</select>' +
@@ -1262,11 +1262,7 @@ body.pos-on{overflow:hidden}
       '</div>' +
       '<div class="pos-body">' +
         '<div class="pos-side">' +
-          '<button data-act="add">إضافة صنف</button>' +
           '<button data-act="cust">العميل</button>' +
-          '<button data-act="disc">خصم</button>' +
-          '<button data-act="pay">دفع</button>' +
-          '<button data-act="ret">مرتجع</button>' +
           '<a data-act="prices" href="workshop/">أسعار</a>' +
         '</div>' +
         '<div class="pos-table">' +
@@ -1278,11 +1274,10 @@ body.pos-on{overflow:hidden}
       '<div class="pos-foot">' +
         '<span class="pos-flash" id="pos-flash"></span>' +
         '<div class="pos-tots">' +
-          '<span>الخصم <b id="pos-disc">' + money(disc) + '</b></span>' +
           '<span>الإجمالي <b id="pos-gross">' + money(gross) + '</b></span>' +
           '<span class="due">المطلوب <b id="pos-due">' + money(due) + '</b></span>' +
         '</div>' +
-        '<button class="pos-save" id="pos-save">حفظ على الدراع</button>' +
+        '<button class="pos-save" id="pos-save">حفظ</button>' +
       '</div>' +
       (posPanel ? panelHtml() : '');
 
@@ -1490,24 +1485,15 @@ body.pos-on{overflow:hidden}
 
   function catsPanel() {
     var list = prices();
-    var groups = [], idx = {};
-    list.forEach(function (x) {
-      var k = String(x.cat || '').trim() || 'أخرى';
-      if (!idx[k]) { idx[k] = { name: k, items: [] }; groups.push(idx[k]); }
-      idx[k].items.push(x);
-    });
     var inCart = {};
     (drafts[padId] || []).forEach(function (x) { if (x.pid) inCart[x.pid] = 1; });
-    var body = groups.map(function (g) {
-      return '<div class="pcat"><h4>' + esc(g.name) + '</h4><div class="pcat-g">' +
-        g.items.map(function (x) {
-          return '<button class="pbtn' + (inCart[x.id] ? ' hot' : '') + '" data-part="' + esc(x.id) + '">' +
-            '<span>' + esc(x.name) + '</span><b>' + money(x.price) + '</b></button>';
-        }).join('') + '</div></div>';
+    var body = list.map(function (x) {
+      return '<button class="pbtn' + (inCart[x.id] ? ' hot' : '') + '" data-part="' + esc(x.id) + '">' +
+        '<span>' + esc(x.name) + '</span><b>' + money(x.price) + '</b></button>';
     }).join('');
     return '<div class="pos-cats">' +
       '<div class="pos-cats-h"><span>قائمة الصيانة</span><span>' + list.length + ' قطعة</span></div>' +
-      '<div class="pos-cats-b">' + (body || '<div class="pos-none">القايمة فاضية. ضيف قطع من صفحة الأسعار.</div>') + '</div>' +
+      '<div class="pos-cats-b"><div class="pcat-g">' + (body || '<div class="pos-none">القايمة فاضية. ضيف قطع من صفحة الأسعار.</div>') + '</div></div>' +
     '</div>';
   }
 
