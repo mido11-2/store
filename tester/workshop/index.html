@@ -34,15 +34,31 @@
     <div class="hstat g"><b id="s-ready">0</b><span>جاهز</span></div>
     <div class="hstat m"><b id="s-money">0</b><span>ج.م الشهر</span></div>
     <button class="btn ghost" id="btn-backup">نسخة احتياطية</button>
+    <button class="btn ghost" id="btn-lock">قفل</button>
   </header>
 
   <main id="view" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:9px"></main>
+</div>
+
+<div id="lock" class="lock" hidden>
+  <div class="lbox">
+    <div class="ltop"><span class="ldot"></span><span>YOUSEF STORE</span></div>
+    <h1 id="lk-title">الورشة مقفولة</h1>
+    <p id="lk-sub">اكتب الكود بتاعك عشان تفتح الورشة.</p>
+    <input id="lk-pin" class="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="الكود">
+    <input id="lk-pin2" class="lpin" type="password" inputmode="numeric" autocomplete="off" placeholder="تأكيد الكود" hidden>
+    <button class="btn pri lgo" id="lk-go">فتح الورشة</button>
+    <p class="lmsg" id="lk-msg"></p>
+    <p class="lnote">ده قفل محلي على المتصفح ده بس — بيمنع فتح الورشة من غير الكود، ومش حماية سيرفر.</p>
+    <a class="lback" href="../">→ رجوع لاختبار الدراع</a>
+  </div>
 </div>
 
 <div id="modal"></div>
 <div id="toast" class="toast"></div>
 <input type="file" id="filein" accept="application/json,.json" style="display:none">
 
+<script src="lock.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

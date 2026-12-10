@@ -52,7 +52,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;an
 .status.on i{background:var(--ok);color:rgba(46,229,157,.6)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 currentColor}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.main{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:250px 1fr 340px;grid-template-rows:1fr 1fr;grid-template-areas:"prog stage drift" "trig stage buzz"}
+.main{flex:1;min-height:0;display:grid;gap:12px;grid-template-columns:250px 1fr 340px;grid-template-rows:1fr 1fr auto;grid-template-areas:"prog stage drift" "trig stage buzz" "work stage ."}
 .stage{grid-area:stage;position:relative;min-height:0;border-radius:24px;background:radial-gradient(120% 90% at 50% 0%,#18246a 0%,#0c1334 60%,#0a0f26 100%);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;display:flex;flex-direction:column;animation:rise .9s .15s both}
 .stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 40px);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 75%);mask-image:radial-gradient(circle,#000 20%,transparent 75%)}
 .pad{position:relative;flex:1;min-height:0;width:100%;margin:6px auto 0;animation:float 5s ease-in-out infinite;overflow:visible}
@@ -103,7 +103,7 @@ button:active{transform:scale(.96)}
  .wrap{padding:8px 10px;gap:8px}
  .title{display:none}
  .brand svg{width:38px;height:38px}.wm b{font-size:18px}.wm span{font-size:9px;letter-spacing:5px}
- .main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"stage stage" "prog trig" "drift buzz";gap:8px}
+ .main{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto auto;grid-template-areas:"stage stage" "work work" "prog trig" "drift buzz";gap:8px;overflow-y:auto}
  .panel{padding:9px 11px;border-radius:16px;justify-content:flex-start}
  .panel h2{font-size:12.5px;margin-bottom:5px}
  .big{font-size:11.5px;margin-bottom:5px}.calres{margin:5px 0 0}.p-prog .reset{display:inline-block}
@@ -114,14 +114,22 @@ button:active{transform:scale(.96)}
  .row{margin:4px 0;font-size:12px}.row .v{width:34px}
  .btns{gap:6px}button{padding:7px 8px;font-size:12px;flex:1}
  .hint{font-size:11.5px;padding-bottom:6px}
- .stage{border-radius:18px}
+ .stage{border-radius:18px;min-height:190px}
+ .p-work{padding:8px 10px}
+ .p-work h2{margin-bottom:0}
+ .p-work .ws-body{display:none}
+ .p-work.open .ws-body{display:flex}
+ .p-work h2:after{content:"\25be";margin-inline-start:6px;color:var(--mut);font-size:10px}
+ .p-work.open h2:after{content:"\25b4"}
 }
 @media(min-width:821px) and (max-height:520px){
  .wrap{padding:6px 10px;gap:6px}
  .main{grid-template-columns:200px 1fr 250px;gap:8px}
  .panel{padding:8px 10px;border-radius:14px}.note,.sbox small{display:none}
  .pos{width:100px;height:100px}.reset{display:none}.big{margin-bottom:4px}
- .title{display:none}.brand svg{width:34px;height:34px}.wm b{font-size:17px}.wm span{font-size:8px}
+ .title{display:none}.brand svg{width:34px;height:34px}
+ .p-work{padding:8px 10px}.p-work .ws-body{display:none}.p-work.open .ws-body{display:flex}
+ .p-work h2:after{content:"\25be";margin-inline-start:6px;color:var(--mut);font-size:10px}.p-work.open h2:after{content:"\25b4"}.wm b{font-size:17px}.wm span{font-size:8px}
  .hint{padding-bottom:4px;font-size:11px}
 }
 @media(max-height:520px){.panel h2{font-size:12px;margin-bottom:4px}.big{font-size:11px;margin-bottom:4px}.calgo{padding:6px 8px;font-size:12px}.warn{font-size:9.5px;margin-top:4px}}
@@ -149,6 +157,33 @@ button:active{transform:scale(.96)}
  .hdr-r{flex:1 1 auto;min-width:0;justify-content:flex-end}
  .bat{min-width:0;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+/* ---------- كارت الورشة ---------- */
+.p-work{grid-area:work;padding:11px 12px;justify-content:flex-start;gap:5px}
+.p-work h2{margin-bottom:2px}
+.p-work h2 .ws-go{margin-inline-start:auto;font-size:11px;font-weight:700;color:var(--cyan);text-decoration:none;white-space:nowrap;
+  border:1px solid rgba(39,211,255,.4);border-radius:8px;padding:2px 8px;line-height:1.5;background:rgba(39,211,255,.08)}
+.ws-body{display:flex;flex-direction:column;gap:5px;min-height:0}
+.p-work select,.p-work input{font:inherit;font-size:12.5px;color:var(--tx);background:#0a1030;border:1px solid var(--line);
+  border-radius:9px;padding:0 8px;min-width:0;width:100%;height:29px;line-height:27px}
+.p-work select:focus,.p-work input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 2px rgba(39,211,255,.14)}
+.p-work button{flex:none;height:29px;padding:0 10px;font-size:12px;border-radius:9px}
+.ws-2{display:grid;grid-template-columns:1fr;gap:5px}
+.ws-3{display:grid;grid-template-columns:1fr 52px auto;gap:5px;align-items:center}
+.ws-list{display:flex;flex-direction:column;gap:3px;max-height:54px;overflow:auto}
+.ws-it{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;font-size:11.5px;
+  background:#0a1030;border:1px solid var(--line);border-radius:8px;padding:1px 7px;color:var(--mut);line-height:1.9}
+.ws-it b{color:var(--tx);font-weight:800}
+.ws-it .x{background:none;border:0;height:auto;padding:0 2px;color:var(--bad);font-size:15px;line-height:1;cursor:pointer}
+.ws-foot{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:2px}
+.ws-t{font-size:11.5px;color:var(--mut)}
+.ws-t b{font-size:14px;color:var(--tx)}
+.ws-flash{font-size:11px;color:var(--ok);opacity:0;transition:opacity .2s;min-height:13px}
+.ws-flash.on{opacity:1}
+.ws-flash.bad{color:var(--bad)}
+.ws-save{margin-inline-start:auto;background:linear-gradient(90deg,var(--blue),#27a9ff);border-color:transparent;font-weight:800}
+.ws-empty,.ws-msg{font-size:11.5px;color:var(--mut);line-height:1.55}
+.ws-empty a{color:var(--cyan)}
+.ws-lock{display:grid;grid-template-columns:1fr auto;gap:5px}
 </style></head>
 <body>
 <div class="orb o1"></div><div class="orb o2"></div>
@@ -187,6 +222,10 @@ button:active{transform:scale(.96)}
     <div class="row"><span class="lbl">L2</span><div class="bar"><div id="l2b"></div></div><span class="v" id="l2v">0%</span></div>
     <div class="row"><span class="lbl">R2</span><div class="bar"><div id="r2b"></div></div><span class="v" id="r2v">0%</span></div>
     <p class="note">دوس لآخره، لازم توصل 100%.</p>
+  </section>
+  <section class="panel p-work" id="ws-card">
+    <h2 id="ws-h">الورشة <a class="ws-go" href="workshop/">اللوحة</a></h2>
+    <div class="ws-body" id="ws-body"></div>
   </section>
   <section class="panel p-buzz">
     <h2>الاهتزاز</h2>
@@ -721,6 +760,213 @@ button:active{transform:scale(.96)}
       else showRes('القراية مكملتش. اتأكد إن الدراع متوصل بكابل USB ومفيش برنامج تاني ماسكه.','bad',m2);
     }finally{hidBusy=false;syncHid()}
   });
+})();
+</script>
+<script src="workshop/lock.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KEY = 'ys_workshop_v2', DKEY = 'ys_workshop_draft', LKEY = 'ys_workshop_last';
+  var card = document.getElementById('ws-card');
+  var head = document.getElementById('ws-h');
+  var body = document.getElementById('ws-body');
+  if (!card || !body) return;
+
+  var data = null, unlocked = false, custId = '', padId = '', drafts = {}, first = true;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function money(n) { n = Math.round((+n || 0) * 100) / 100; return n.toLocaleString('en-US'); }
+  function padTotal(p) { return (p.parts || []).reduce(function (a, x) { return a + (+x.price || 0) * (+x.qty || 0); }, 0) + (+p.labour || 0); }
+  function readData() { try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return (o && o.customers) ? o : null; } catch (e) { return null; } }
+  function readDrafts() { try { var o = JSON.parse(localStorage.getItem(DKEY) || '{}'); return (o && o.byPad) ? o.byPad : {}; } catch (e) { return {}; } }
+  function saveDrafts() { try { localStorage.setItem(DKEY, JSON.stringify({ byPad: drafts })); } catch (e) { } }
+  function readLast() { try { return JSON.parse(localStorage.getItem(LKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function saveLast() { try { localStorage.setItem(LKEY, JSON.stringify({ custId: custId, padId: padId })); } catch (e) { } }
+  function cust() { return data ? (data.customers.filter(function (c) { return c.id === custId; })[0] || null) : null; }
+  function pad() { var c = cust(); return c ? (c.pads.filter(function (p) { return p.id === padId; })[0] || null) : null; }
+  function listOf(id) { return (data && data.prices ? data.prices : []).filter(function (x) { return x.id === id; })[0] || null; }
+  function padLabel(p, i) { return (p.type || 'دراع') + ' · ' + (p.serial ? p.serial : '#' + (i + 1)); }
+
+  function flash(msg, err) {
+    var f = document.getElementById('ws-flash');
+    if (!f) return;
+    f.textContent = msg;
+    f.className = 'ws-flash on' + (err ? ' bad' : '');
+    clearTimeout(flash._t);
+    flash._t = setTimeout(function () { f.className = 'ws-flash'; }, 2200);
+  }
+
+  /* ---------- locked ---------- */
+  function renderLock() {
+    body.innerHTML =
+      '<div class="ws-lock">' +
+        '<input id="ws-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="كود الورشة">' +
+        '<button id="ws-unlock">فتح</button>' +
+      '</div>' +
+      '<p class="ws-msg" id="ws-msg">الورشة مقفولة بكود — اكتبه عشان تشوف العملاء.</p>';
+    var pin = document.getElementById('ws-pin');
+    function go() {
+      var v = pin.value.trim();
+      if (window.WS_LOCK && WS_LOCK.verify(v)) { unlocked = true; render(); }
+      else { document.getElementById('ws-msg').textContent = 'الكود غلط'; pin.value = ''; pin.focus(); }
+    }
+    document.getElementById('ws-unlock').addEventListener('click', go);
+    pin.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+  }
+
+  /* ---------- normal ---------- */
+  function render() {
+    if (window.WS_LOCK && WS_LOCK.has() && !unlocked) return renderLock();
+
+    data = readData();
+    drafts = readDrafts();
+
+    if (!data || !data.customers.length) {
+      body.innerHTML = '<p class="ws-empty">مفيش عملاء لسه — ضيفهم من <a href="workshop/">لوحة الورشة</a>.</p>';
+      return;
+    }
+
+    var ls = readLast();
+    if (first) {
+      if (ls.custId && data.customers.some(function (c) { return c.id === ls.custId; })) custId = ls.custId;
+      first = false;
+    }
+    if (!custId || !data.customers.some(function (c) { return c.id === custId; })) {
+      custId = (ls.custId && data.customers.some(function (c) { return c.id === ls.custId; })) ? ls.custId : data.customers[0].id;
+      padId = '';
+    }
+    var c = cust();
+    var pads = c.pads || [];
+    if (!padId || !pads.some(function (p) { return p.id === padId; })) {
+      padId = (ls.padId && pads.some(function (p) { return p.id === ls.padId; })) ? ls.padId : (pads[0] ? pads[0].id : '');
+    }
+
+    var prices = data.prices || [];
+    var html =
+      '<div class="ws-2">' +
+        '<select id="ws-cust" title="العميل">' + data.customers.map(function (x) {
+          return '<option value="' + esc(x.id) + '"' + (x.id === custId ? ' selected' : '') + '>' + esc(x.name) + '</option>';
+        }).join('') + '</select>' +
+        '<select id="ws-pad" title="الدراع">' + (pads.length ? pads.map(function (p, i) {
+          return '<option value="' + esc(p.id) + '"' + (p.id === padId ? ' selected' : '') + '>' + esc(padLabel(p, i)) + '</option>';
+        }).join('') : '<option value="">مفيش دراعات</option>') + '</select>' +
+      '</div>';
+
+    if (pads.length) {
+      html +=
+        '<select id="ws-item" title="القطعة">' + (prices.length ? prices.map(function (x) {
+          return '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>';
+        }).join('') : '<option value="">مفيش قطع في القايمة</option>') + '</select>' +
+        '<div class="ws-3">' +
+          '<input id="ws-price" type="number" min="0" step="5" title="سعر القطعة" value="' + (+((prices[0] || {}).price) || 0) + '">' +
+          '<input id="ws-qty" type="number" min="1" step="1" value="1" title="العدد">' +
+          '<button id="ws-add">إضافة</button>' +
+        '</div>';
+    } else {
+      html += '<p class="ws-empty">العميل ده مفيش له دراعات لسه — ضيفها من <a href="workshop/">لوحة الورشة</a>.</p>';
+    }
+
+    html +=
+      '<div class="ws-list" id="ws-list"></div>' +
+      '<span class="ws-flash" id="ws-flash"></span>' +
+      '<div class="ws-foot">' +
+        '<span class="ws-t">إجمالي الدراع <b id="ws-tot">0</b> ج.م</span>' +
+        (pads.length ? '<button class="ws-save" id="ws-save">حفظ على الدراع</button>' : '') +
+      '</div>';
+
+    body.innerHTML = html;
+
+    if (pads.length) {
+      var selC = document.getElementById('ws-cust');
+      var selP = document.getElementById('ws-pad');
+      var selI = document.getElementById('ws-item');
+      selC.addEventListener('change', function () { custId = selC.value; padId = ''; saveLast(); render(); });
+      selP.addEventListener('change', function () { padId = selP.value; saveLast(); paintList(); });
+      selI.addEventListener('change', function () {
+        var it = listOf(selI.value);
+        if (it) document.getElementById('ws-price').value = +it.price || 0;
+      });
+      document.getElementById('ws-add').addEventListener('click', addPart);
+      document.getElementById('ws-save').addEventListener('click', commit);
+      var pr = document.getElementById('ws-price');
+      pr.addEventListener('keydown', function (e) { if (e.key === 'Enter') addPart(); });
+    }
+    paintList();
+  }
+
+  function addPart() {
+    var selI = document.getElementById('ws-item');
+    if (!selI || !selI.value) { flash('مفيش قطعة مختارة', true); return; }
+    var it = listOf(selI.value);
+    if (!it) { flash('القطعة مش في القايمة', true); return; }
+    var price = +document.getElementById('ws-price').value;
+    var qty = Math.max(1, +document.getElementById('ws-qty').value || 1);
+    if (!(price >= 0)) price = +it.price || 0;
+    drafts[padId] = (drafts[padId] || []).concat([{ pid: it.id, name: it.name, list: +it.price || 0, price: price, qty: qty }]);
+    saveDrafts();
+    document.getElementById('ws-qty').value = 1;
+    paintList();
+    flash('اتضافت — لسه متحفظتش');
+  }
+
+  function paintList() {
+    var d = drafts[padId] || [];
+    var box = document.getElementById('ws-list');
+    if (box) {
+      box.innerHTML = d.length ? d.map(function (x, i) {
+        return '<div class="ws-it"><span>' + esc(x.name) + ' <b>×' + (+x.qty || 1) + '</b></span>' +
+          '<span>' + money((+x.price || 0) * (+x.qty || 1)) + '</span>' +
+          '<button class="x" data-i="' + i + '" title="شيل">×</button></div>';
+      }).join('') : '';
+      Array.prototype.forEach.call(box.querySelectorAll('.x'), function (b) {
+        b.addEventListener('click', function () {
+          var i = +b.getAttribute('data-i');
+          drafts[padId] = (drafts[padId] || []).filter(function (x, k) { return k !== i; });
+          saveDrafts();
+          paintList();
+        });
+      });
+    }
+    var p = pad();
+    var base = p ? padTotal(p) : 0;
+    var add = d.reduce(function (a, x) { return a + (+x.price || 0) * (+x.qty || 0); }, 0);
+    var tot = document.getElementById('ws-tot');
+    if (tot) tot.textContent = money(base + add);
+  }
+
+  function commit() {
+    var d = drafts[padId] || [];
+    if (!d.length) { flash('مفيش قطع تضيفها', true); return; }
+    var st = readData();
+    if (!st) { flash('مفيش بيانات', true); return; }
+    var c = st.customers.filter(function (x) { return x.id === custId; })[0];
+    if (!c) { flash('العميل مش موجود', true); return; }
+    var p = c.pads.filter(function (x) { return x.id === padId; })[0];
+    if (!p) { flash('الدراع مش موجود', true); return; }
+    p.parts = (p.parts || []).concat(d.map(function (x) { return { name: x.name, list: x.list, price: x.price, qty: x.qty, pid: x.pid }; }));
+    p.updated = Date.now();
+    c.updated = Date.now();
+    st.meta = st.meta || {};
+    st.meta.updated = Date.now();
+    try { localStorage.setItem(KEY, JSON.stringify(st)); }
+    catch (e) { flash('مش قادر أحفظ', true); return; }
+    drafts[padId] = [];
+    saveDrafts();
+    data = st;
+    render();
+    flash('اتحفظ على الدراع ✓');
+  }
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === KEY || e.key === DKEY) render();
+  });
+
+  head.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') return;
+    card.classList.toggle('open');
+  });
+
+  render();
 })();
 </script>
 </body>

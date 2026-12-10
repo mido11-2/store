@@ -166,3 +166,23 @@ td.mut{color:var(--mut)}
 table.tight tbody td{padding:5px 12px}
 table.tight tbody tr{height:41px}
 @media(max-width:1100px){.pads{grid-template-columns:repeat(2,1fr)}.modal .mb{grid-template-columns:1fr}}
+
+/* ---------- قفل الورشة ---------- */
+body.locked .wrap{display:none}
+.lock{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(120% 90% at 50% 0%,#141d4d 0%,#0a1030 55%,#070b1a 100%)}
+.lock[hidden]{display:none}
+.lbox{width:100%;max-width:360px;display:flex;flex-direction:column;gap:10px;padding:22px 22px 18px;border-radius:20px;
+  border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ltop{display:flex;align-items:center;gap:8px;font-family:"Segoe UI",Arial,sans-serif;font-size:10px;letter-spacing:5px;color:var(--cyan);font-weight:700}
+.ldot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 0 12px rgba(39,211,255,.8)}
+.lbox h1{font-size:20px;font-weight:800;line-height:1.3}
+.lbox p#lk-sub{font-size:13px;color:var(--mut);line-height:1.6}
+.lpin{height:44px;border-radius:12px;border:1px solid var(--line);background:#0a1030;color:var(--tx);
+  font:inherit;font-size:17px;font-weight:800;letter-spacing:6px;text-align:center;padding:0 12px;direction:ltr}
+.lpin::placeholder{letter-spacing:0;font-size:14px;font-weight:600;color:var(--mut)}
+.lpin:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(39,211,255,.16)}
+.lgo{height:44px;justify-content:center;font-size:15px}
+.lmsg{font-size:12.5px;color:var(--bad);min-height:16px;text-align:center}
+.lnote{font-size:11.5px;color:var(--mut);line-height:1.6;text-align:center;border-top:1px solid var(--line);padding-top:10px}
+.lback{font-size:12px;color:var(--cyan);text-decoration:none;text-align:center;font-weight:700}

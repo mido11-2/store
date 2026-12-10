@@ -572,11 +572,69 @@ function closeModal() { $('#modal').innerHTML = ''; editing = null; }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
 /* ---------- boot ---------- */
-$('#btn-backup').addEventListener('click', backupModal);
-$('#filein').addEventListener('change', function (e) {
-  if (e.target.files && e.target.files[0]) importBackup(e.target.files[0]);
-  e.target.value = '';
-});
-load();
-paintHeader();
-route();
+function boot() {
+  $('#btn-backup').addEventListener('click', backupModal);
+  $('#filein').addEventListener('change', function (e) {
+    if (e.target.files && e.target.files[0]) importBackup(e.target.files[0]);
+    e.target.value = '';
+  });
+  load();
+  paintHeader();
+  route();
+}
+
+/* ---------- lock ---------- */
+var lockMode = 'unlock';
+
+function paintLock(mode) {
+  lockMode = mode;
+  document.body.classList.add('locked');
+  var box = $('#lock');
+  box.hidden = false;
+  $('#lk-title').textContent = mode === 'set' ? 'اختار كود للورشة' : 'الورشة مقفولة';
+  $('#lk-sub').textContent = mode === 'set'
+    ? 'اكتب كود من اختيارك (4 أرقام على الأقل). بيتحفظ على الجهاز ده، ومش محتاج تبعته لحد.'
+    : 'اكتب الكود بتاعك عشان تفتح الورشة.';
+  $('#lk-pin2').hidden = mode !== 'set';
+  $('#lk-go').textContent = mode === 'set' ? 'حفظ الكود وفتح' : 'فتح الورشة';
+  $('#lk-msg').textContent = '';
+  $('#lk-pin').value = '';
+  $('#lk-pin2').value = '';
+  setTimeout(function () { $('#lk-pin').focus(); }, 60);
+}
+
+function hideLock() {
+  document.body.classList.remove('locked');
+  $('#lock').hidden = true;
+}
+
+function lockNow() {
+  closeModal();
+  state = null;
+  $('#view').innerHTML = '';
+  ['#s-open', '#s-ready', '#s-money', '#n-cust', '#n-price'].forEach(function (s) { var e = $(s); if (e) e.textContent = '0'; });
+  paintLock('unlock');
+}
+
+function tryLock() {
+  var pin = $('#lk-pin').value.trim();
+  var msg = $('#lk-msg');
+  if (pin.length < 4) { msg.textContent = 'الكود لازم 4 أرقام على الأقل'; return; }
+  if (lockMode === 'set') {
+    if (pin !== $('#lk-pin2').value.trim()) { msg.textContent = 'الكودين مش زي بعض'; return; }
+    WS_LOCK.set(pin);
+    hideLock();
+    boot();
+    toast('الورشة اتقفلت بكودك');
+    return;
+  }
+  if (WS_LOCK.verify(pin)) { hideLock(); boot(); toast('الورشة اتفتحت'); }
+  else { msg.textContent = 'الكود غلط'; $('#lk-pin').value = ''; $('#lk-pin').focus(); }
+}
+
+$('#lk-go').addEventListener('click', tryLock);
+$('#lk-pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryLock(); });
+$('#lk-pin2').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryLock(); });
+$('#btn-lock').addEventListener('click', lockNow);
+
+if (WS_LOCK.has()) paintLock('unlock'); else paintLock('set');
