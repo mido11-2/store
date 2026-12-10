@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الورشة · YOUSEF STORE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 120 120" aria-label="Yousef Store">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#27d3ff"/><stop offset=".5" stop-color="#2f7bff"/><stop offset="1" stop-color="#7a3dff"/></linearGradient>
+          <radialGradient id="lb" cx=".5" cy=".3" r=".9"><stop offset="0" stop-color="#1c2a78"/><stop offset="1" stop-color="#0a1033"/></radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#lb)" stroke="url(#lg)" stroke-width="4.5"/>
+        <g transform="translate(0 8)"><path d="M36 48 C27 48 21 57 17.5 73 C15 86 18 93 25 93 C32 93 36 84 42 80.5 C47 77.5 52 77.5 60 77.5 C68 77.5 73 77.5 78 80.5 C84 84 88 93 95 93 C102 93 105 86 102.5 73 C99 57 93 48 84 48 C74 46 66 46 60 46 C54 46 46 46 36 48 Z" fill="url(#lg)"/></g>
+      </svg>
+      <div class="wm"><b>YOUSEF</b><span>STORE</span></div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <a href="#/customers" data-r="customers">العملاء <span class="c" id="n-cust">0</span></a>
+      <a href="#/prices" data-r="prices">قايمة الأسعار <span class="c" id="n-price">0</span></a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <div class="hstat a"><b id="s-open">0</b><span>شغال</span></div>
+    <div class="hstat g"><b id="s-ready">0</b><span>جاهز</span></div>
+    <div class="hstat m"><b id="s-money">0</b><span>ج.م الشهر</span></div>
+    <button class="btn ghost" id="btn-backup">نسخة احتياطية</button>
+  </header>
+
+  <main id="view" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:9px"></main>
+</div>
+
+<div id="modal"></div>
+<div id="toast" class="toast"></div>
+<input type="file" id="filein" accept="application/json,.json" style="display:none">
+
+<script src="app.js"></script>
+</body>
+</html>
