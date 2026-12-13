@@ -60,14 +60,14 @@ function marq(){
 }
 function cart(){
   var n=sel.size;$('cart').hidden=!n;$('cnum').textContent=n;
-  if(!n){$('who').hidden=true;$('cartList').hidden=true}
+  $('clab').textContent=n===1?'🛒 لعبة مختارة':'🛒 ألعاب مختارة';
+  if(!n){$('cartList').hidden=true}
   $('cartList').innerHTML=Array.from(sel.values()).map(function(g){return'<div><span>'+esc(g.name)+'</span><button data-rm="'+g.id+'" aria-label="إزالة">×</button></div>'}).join('');
 }
 function send(p,name){
   if(!sel.size)return;
   var t='السلام عليكم يا '+name+'،\nعايز أطلب الألعاب دي:\n'+Array.from(sel.values()).map(function(g,i){return(i+1)+'. '+g.name}).join('\n');
   window.open('https://wa.me/'+p+'?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');
-  $('who').hidden=true;
 }
 function paint(c,on){
   if(!c)return;
@@ -89,7 +89,6 @@ $('q').addEventListener('input',function(e){query=e.target.value;$('clearQ').hid
 $('clearQ').onclick=function(){$('q').value='';query='';this.hidden=true;render()};
 $('reset').onclick=function(){$('q').value='';query='';cat='الكل';$('clearQ').hidden=true;render()};
 $('cartClear').onclick=function(){sel.clear();render()};
-$('cartSend').onclick=function(){$('who').hidden=!$('who').hidden};
 $('cartToggle').onclick=function(){var l=$('cartList');l.hidden=!l.hidden;this.setAttribute('aria-expanded',!l.hidden)};
 $('cartList').addEventListener('click',function(e){var b=e.target.closest('[data-rm]');
   if(b){var id=b.dataset.rm;sel.delete(id);
