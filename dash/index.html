@@ -22,12 +22,9 @@
     <span class="logo">🎮</span>
     <span class="bt"><b>YOUSEF</b><i>STORE</i></span>
   </a>
-  <label class="search d-search" id="searchBox" hidden>
-    <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <input id="q" type="search" placeholder="ابحث عن لعبة..." aria-label="البحث عن لعبة" autocomplete="off">
-  </label>
+  <span class="d-crumb">لوحة التحكم</span>
   <div class="d-top-acts" id="topActs" hidden>
-    <button class="d-btn grad" id="newBtn" type="button"><span>＋</span> لعبة جديدة</button>
+    <button class="d-btn grad" id="newBtn" type="button">＋ لعبة جديدة</button>
     <button class="d-btn ghost" id="outBtn" type="button">خروج</button>
   </div>
 </header>
@@ -36,13 +33,9 @@
 
   <!-- ====== الدخول ====== -->
   <section class="d-login" id="loginScreen">
-    <div class="d-login-txt">
-      <span class="kicker">ADMIN CONTROL</span>
-      <h1><span class="l1">لوحة</span><span class="l2">التحكم</span></h1>
-      <p>من هنا بتضيف الألعاب، تعدّل أسعار واتسابها، ترتّبها زي ما تحب، وتغيّر صورها. كل حاجة بتتحفظ على طول في قاعدة البيانات.</p>
-    </div>
     <form class="d-login-card" id="loginForm">
       <h2>دخول الإدارة</h2>
+      <p class="d-sub">نفس إيميل وباسورد لوحة التحكم القديمة.</p>
       <label class="d-field">
         <span>البريد الإلكتروني</span>
         <input id="email" type="email" placeholder="admin@example.com" autocomplete="email" required>
@@ -61,75 +54,84 @@
 
   <!-- ====== اللوحة ====== -->
   <section class="d-app" id="app" hidden>
-    <div class="d-stats">
-      <div class="d-stat"><b id="stAll">0</b><span>لعبة</span></div>
-      <div class="d-stat"><b id="stVis">0</b><span>ظاهرة على الموقع</span></div>
-      <div class="d-stat"><b id="stFeat">0</b><span>مميزة</span></div>
-      <div class="d-stat d-stat-hint"><b>↑ ↓</b><span>الترتيب زي ما تشوفه هنا هو ترتيب الموقع</span></div>
+    <div class="d-bar">
+      <div class="d-stats">
+        <span><b id="stAll">0</b> لعبة</span>
+        <span><b id="stVis">0</b> ظاهرة على الموقع</span>
+        <span><b id="stFeat">0</b> مميزة</span>
+      </div>
+      <div class="d-tools">
+        <label class="d-find">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="ابحث عن لعبة..." autocomplete="off">
+        </label>
+        <span class="d-count" id="count">0</span>
+      </div>
     </div>
 
-    <div class="d-sec-head">
-      <div><span class="kicker">GAME LIBRARY</span><h2>الألعاب</h2></div>
-      <span class="result" id="count"></span>
-    </div>
+    <!-- ====== محرّر اللعبة (فورم مضغوط فوق الجدول) ====== -->
+    <form class="d-editor" id="gameForm" hidden>
+      <div class="ed-head">
+        <h2 id="sheetTitle">لعبة جديدة</h2>
+        <button class="d-x" type="button" id="edClose" aria-label="إغلاق">×</button>
+      </div>
 
-    <div class="d-grid" id="list"></div>
-    <p class="d-empty" id="empty" hidden>مفيش ألعاب مطابقة.</p>
+      <div class="ed-grid">
+        <div class="ed-pic-col">
+          <div class="ed-pic" id="pic"><img id="picImg" alt="" hidden><span id="picPh">مفيش صورة</span></div>
+          <label class="d-file"><input id="file" type="file" accept="image/*" hidden><span>ارفع صورة</span></label>
+          <small id="picHint">PNG / JPG / WEBP — 5MB</small>
+        </div>
+
+        <div class="ed-fields">
+          <label class="d-field"><span>اسم اللعبة</span><input id="name" required placeholder="اسم اللعبة"></label>
+          <div class="ed-two">
+            <label class="d-field"><span>التصنيف</span><input id="category" list="cats" placeholder="أكشن"></label>
+            <label class="d-field"><span>المنصة</span><input id="platform" value="PS4"></label>
+            <label class="d-field"><span>الترتيب</span><input id="order" type="number" min="0" step="1" value="0"></label>
+          </div>
+          <label class="d-field"><span>رابط الصورة (أو ارفع صورة)</span><input id="imgUrl" class="ltr" placeholder="https://…" autocomplete="off"></label>
+          <div class="ed-toggles">
+            <label class="d-toggle"><input type="checkbox" id="featured"><span>⭐ مميزة</span></label>
+            <label class="d-toggle"><input type="checkbox" id="visible" checked><span>👁️ ظاهرة على الموقع</span></label>
+          </div>
+        </div>
+
+        <div class="ed-wa">
+          <div class="ed-wa-h"><span>أرقام واتساب الطلب</span><button class="d-mini" type="button" id="addWa">+ رقم</button></div>
+          <div id="waRows" class="ed-wa-rows"></div>
+        </div>
+      </div>
+
+      <div class="ed-foot">
+        <button class="d-btn grad" id="saveBtn" type="submit">حفظ</button>
+        <button class="d-btn ghost" type="button" id="edCancel">إلغاء</button>
+        <span class="d-msg" id="msg"></span>
+      </div>
+    </form>
+    <datalist id="cats"></datalist>
+
+    <div class="d-tablewrap">
+      <table class="d-table">
+        <thead>
+          <tr>
+            <th class="c-pic"></th>
+            <th class="c-name">اللعبة</th>
+            <th class="c-plat">المنصة</th>
+            <th class="c-cat">التصنيف</th>
+            <th class="c-ord">الترتيب</th>
+            <th class="c-wa">واتساب</th>
+            <th class="c-act">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="d-empty" id="empty" hidden>مفيش ألعاب مطابقة.</p>
+    </div>
   </section>
 
   <p class="d-note" id="boot">جاري التحميل…</p>
 </main>
-
-<!-- ====== محرّر اللعبة ====== -->
-<div class="d-sheet" id="sheet" hidden>
-  <div class="d-sheet-bg" data-close="1"></div>
-  <form class="d-panel" id="gameForm">
-    <div class="d-panel-h">
-      <h2 id="sheetTitle">لعبة جديدة</h2>
-      <button class="d-x" type="button" data-close="1" aria-label="إغلاق">×</button>
-    </div>
-
-    <div class="d-panel-b">
-      <div class="d-pic-col">
-        <div class="d-pic" id="pic"><img id="picImg" alt="" hidden><span id="picPh">صورة اللعبة</span></div>
-        <label class="d-file">
-          <input id="file" type="file" accept="image/*" hidden>
-          <span>⬆️ ارفع صورة</span>
-        </label>
-        <input id="imgUrl" class="d-in ltr" placeholder="أو الصق رابط الصورة" autocomplete="off">
-        <small id="picHint">PNG / JPG / WEBP — حتى 5MB</small>
-      </div>
-
-      <div class="d-fields">
-        <label class="d-field"><span>اسم اللعبة</span><input id="name" required placeholder="مثال: EA SPORTS FC 26"></label>
-        <div class="d-two">
-          <label class="d-field"><span>التصنيف</span><input id="category" list="cats" placeholder="أكشن"></label>
-          <label class="d-field"><span>المنصة</span><input id="platform" value="PS4"></label>
-        </div>
-        <datalist id="cats"></datalist>
-
-        <label class="d-field"><span>الترتيب (الأصغر يظهر الأول)</span><input id="order" type="number" min="0" step="1" value="0"></label>
-
-        <div class="d-wa">
-          <div class="d-wa-h"><span>أرقام واتساب الطلب</span><button class="d-mini" type="button" id="addWa">+ رقم</button></div>
-          <div id="waRows" class="d-wa-rows"></div>
-          <small>الرقم يتحوّل لرابط واتساب جاهز مع اسم اللعبة.</small>
-        </div>
-
-        <div class="d-toggles">
-          <label class="d-toggle"><input type="checkbox" id="featured"><span>⭐ مميزة</span></label>
-          <label class="d-toggle"><input type="checkbox" id="visible" checked><span>👁️ ظاهرة على الموقع</span></label>
-        </div>
-      </div>
-    </div>
-
-    <div class="d-panel-f">
-      <button class="d-btn grad" id="saveBtn" type="submit">حفظ</button>
-      <button class="d-btn ghost" type="button" data-close="1">إلغاء</button>
-      <span class="d-msg" id="msg"></span>
-    </div>
-  </form>
-</div>
 
 <div class="d-toast" id="toast" hidden></div>
 

@@ -1,7 +1,7 @@
 /* ============================================================
-   dash.js — لوحة تحكم ألعاب Yousef Store
+   dash.js — لوحة تحكم ألعاب Yousef Store (نسخة كثيفة)
    نفس قاعدة البيانات (جدول games) ونفس الدخول بالإيميل والباسورد.
-   تضيف لعبة، تحذف، تغيّر الاسم، ترتّب، تعدّل أرقام واتسابها وصورتها.
+   إضافة لعبة، تعديل، حذف، ترتيب، إظهار/إخفاء، أرقام واتساب وصورة.
    ============================================================ */
 (function () {
   var S = window.YousefStore;
@@ -12,53 +12,23 @@
     games: [],
     search: "",
     busy: false,
-    editing: null,     // اللعبة اللي بنعدّلها أو null للإضافة
-    imageUrl: "",      // الصورة الحالية في المحرّر
-    file: null         // صورة جديدة اتختارت من الجهاز
+    editing: null,   // اللعبة اللي بنعدّلها أو null للإضافة
+    imageUrl: "",    // رابط الصورة الحالي في الفورم
+    file: null
   };
 
   var $ = function (id) { return document.getElementById(id); };
   var el = {
-    loginScreen: $("loginScreen"),
-    app: $("app"),
-    boot: $("boot"),
-    topActs: $("topActs"),
-    searchBox: $("searchBox"),
-    loginForm: $("loginForm"),
-    email: $("email"),
-    password: $("password"),
-    eye: $("eye"),
-    inBtn: $("inBtn"),
-    loginErr: $("loginErr"),
-    outBtn: $("outBtn"),
-    newBtn: $("newBtn"),
-    q: $("q"),
-    list: $("list"),
-    empty: $("empty"),
-    count: $("count"),
-    stAll: $("stAll"),
-    stVis: $("stVis"),
-    stFeat: $("stFeat"),
-    sheet: $("sheet"),
-    sheetTitle: $("sheetTitle"),
-    form: $("gameForm"),
-    name: $("name"),
-    category: $("category"),
-    platform: $("platform"),
-    order: $("order"),
-    imgUrl: $("imgUrl"),
-    file: $("file"),
-    picImg: $("picImg"),
-    picPh: $("picPh"),
-    picHint: $("picHint"),
-    waRows: $("waRows"),
-    addWa: $("addWa"),
-    featured: $("featured"),
-    visible: $("visible"),
-    saveBtn: $("saveBtn"),
-    msg: $("msg"),
-    toast: $("toast"),
-    cats: $("cats")
+    loginScreen: $("loginScreen"), app: $("app"), boot: $("boot"), topActs: $("topActs"),
+    loginForm: $("loginForm"), email: $("email"), password: $("password"), eye: $("eye"),
+    inBtn: $("inBtn"), loginErr: $("loginErr"), outBtn: $("outBtn"), newBtn: $("newBtn"),
+    q: $("q"), rows: $("rows"), empty: $("empty"), count: $("count"),
+    stAll: $("stAll"), stVis: $("stVis"), stFeat: $("stFeat"),
+    form: $("gameForm"), sheetTitle: $("sheetTitle"), edClose: $("edClose"), edCancel: $("edCancel"),
+    name: $("name"), category: $("category"), platform: $("platform"), order: $("order"),
+    imgUrl: $("imgUrl"), file: $("file"), picImg: $("picImg"), picPh: $("picPh"), picHint: $("picHint"),
+    waRows: $("waRows"), addWa: $("addWa"), featured: $("featured"), visible: $("visible"),
+    saveBtn: $("saveBtn"), msg: $("msg"), toast: $("toast"), cats: $("cats")
   };
 
   /* ---------- أدوات ---------- */
@@ -90,7 +60,7 @@
 
   function digits(s) { return String(s || "").replace(/\D/g, ""); }
 
-  // 01555371568 / +20 155 537 1568 / 201555371568  →  201555371568
+  // 01555371568 / +20 155 537 1568 → 201555371568
   function normPhone(raw) {
     var d = digits(raw);
     if (!d) return "";
@@ -100,10 +70,8 @@
   }
 
   function phoneOf(url) {
-    var d = digits(url);
-    // الرابط فيه ?text=... بالعربي، فالأرقام اللي في الأول هي الرقم
     var m = String(url || "").match(/wa\.me\/(\d+)/);
-    return m ? m[1] : d.slice(0, 15);
+    return m ? m[1] : digits(url).slice(0, 15);
   }
 
   function waLink(phone, name) {
@@ -112,7 +80,7 @@
 
   function optionsOf(game) { return S.whatsappOptions(game) || []; }
 
-  // المسارات في الداتا نسبية لجذر الموقع، والصفحة دي جوه /dash/ فبنتقدم خطوة لفوق
+  // مسارات الداتا نسبية لجذر الموقع، والصفحة جوه /dash/ فبنطلع خطوة لفوق
   function imgSrc(game) {
     var u = S.resolveImage(game) || "";
     if (!u) return "";
@@ -126,7 +94,6 @@
     el.loginScreen.hidden = true;
     el.app.hidden = false;
     el.topActs.hidden = false;
-    if (el.searchBox) el.searchBox.hidden = false;
     el.boot.hidden = true;
     load();
   }
@@ -135,7 +102,6 @@
     el.loginScreen.hidden = false;
     el.app.hidden = true;
     el.topActs.hidden = true;
-    if (el.searchBox) el.searchBox.hidden = true;
     el.boot.hidden = true;
   }
 
@@ -168,7 +134,7 @@
     showLogin();
   });
 
-  /* ---------- تحميل وعرض ---------- */
+  /* ---------- تحميل ---------- */
   async function load() {
     try {
       state.games = await S.fetchGames();
@@ -179,7 +145,9 @@
   }
 
   function sorted() { return S.sortGames(state.games); }
+  function byId(id) { return state.games.filter(function (g) { return String(g.id) === String(id); })[0] || null; }
 
+  /* ---------- الجدول ---------- */
   function render() {
     var all = sorted();
     var q = state.search.trim().toLowerCase();
@@ -195,42 +163,44 @@
     all.forEach(function (g) { if (g.category) cats[g.category] = 1; });
     el.cats.innerHTML = Object.keys(cats).map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join("");
 
-    el.list.innerHTML = rows.map(function (g) {
+    el.rows.innerHTML = rows.map(function (g) {
       var i = all.indexOf(g);
       var img = imgSrc(g);
       var opts = optionsOf(g);
-      var wa = opts.map(function (o) { return (o.label || "") + " · " + phoneOf(o.whatsapp); }).join("  |  ");
-      return '<article class="g-card' + (g.is_visible === false ? " off" : "") + '" data-id="' + esc(g.id) + '">' +
-        '<div class="g-pic">' +
-          (img ? '<img src="' + esc(img) + '" alt="' + esc(g.name) + '" loading="lazy">' : '') +
-          '<span class="g-ph">مفيش صورة</span>' +
-          '<span class="g-ord">#' + (Number(g.sort_order) || 0) + '</span>' +
-          (g.is_featured ? '<span class="g-star">⭐</span>' : '') +
-        '</div>' +
-        '<div class="g-body">' +
-          '<div class="g-name">' + esc(g.name) + '</div>' +
-          '<div class="g-chips"><span class="g-chip">' + esc(g.category || "أخرى") + '</span><span class="g-chip pu">' + esc(g.platform || "PS4") + '</span></div>' +
-          (wa ? '<div class="g-wa">' + esc(wa) + '</div>' : '') +
-        '</div>' +
-        '<div class="g-acts">' +
+      var wa = opts.map(function (o) { return (o.label || "") + " " + phoneOf(o.whatsapp); }).join(" · ");
+      var vis = g.is_visible !== false;
+      return '<tr data-id="' + esc(g.id) + '" class="' + (vis ? "" : "off") + '">' +
+        '<td class="c-pic">' +
+          (img ? '<img class="d-thumb" src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="d-thumb-ph">مفيش</span>') +
+        '</td>' +
+        '<td><div class="d-name" title="' + esc(g.name) + '">' + esc(g.name) + '</div></td>' +
+        '<td class="c-plat d-plat">' + esc(g.platform || "PS4") + '</td>' +
+        '<td class="c-cat d-cat"><span>' + esc(g.category || "أخرى") + '</span></td>' +
+        '<td class="c-ord"><span class="d-ord-n">#' + (Number(g.sort_order) || 0) + '</span></td>' +
+        '<td class="c-wa d-wa-cell">' + esc(wa || "—") + '</td>' +
+        '<td class="c-act"><div class="d-acts">' +
           '<button class="ed" data-act="edit">تعديل</button>' +
-          '<button class="mv" data-act="up" title="فوق"' + (i <= 0 ? ' disabled' : '') + '>↑</button>' +
-          '<button class="mv" data-act="down" title="تحت"' + (i >= all.length - 1 ? ' disabled' : '') + '>↓</button>' +
-          '<button class="eye' + (g.is_visible !== false ? ' on' : '') + '" data-act="vis" title="' + (g.is_visible !== false ? 'إخفاء من الموقع' : 'إظهار على الموقع') + '">👁️</button>' +
+          '<button class="mv" data-act="up" title="فوق"' + (i <= 0 ? " disabled" : "") + '>↑</button>' +
+          '<button class="mv" data-act="down" title="تحت"' + (i >= all.length - 1 ? " disabled" : "") + '>↓</button>' +
+          '<button class="eye' + (vis ? " on" : "") + '" data-act="vis" title="' + (vis ? "إخفاء من الموقع" : "إظهار على الموقع") + '">👁️</button>' +
           '<button class="del" data-act="del">حذف</button>' +
-        '</div>' +
-      '</article>';
+        '</div></td>' +
+      '</tr>';
     }).join("");
 
-    Array.prototype.forEach.call(el.list.querySelectorAll(".g-pic img"), function (im) {
-      if (im.complete && im.naturalWidth === 0) { im.style.display = "none"; return; }
-      im.addEventListener("error", function () { im.style.display = "none"; });
+    Array.prototype.forEach.call(el.rows.querySelectorAll(".d-thumb"), function (im) {
+      im.addEventListener("error", function () {
+        var ph = document.createElement("span");
+        ph.className = "d-thumb-ph";
+        ph.textContent = "مفيش";
+        im.replaceWith(ph);
+      });
     });
 
-    Array.prototype.forEach.call(el.list.querySelectorAll("[data-act]"), function (b) {
+    Array.prototype.forEach.call(el.rows.querySelectorAll("[data-act]"), function (b) {
       b.addEventListener("click", function () {
-        var card = b.closest(".g-card");
-        var game = byId(card.getAttribute("data-id"));
+        var tr = b.closest("tr");
+        var game = byId(tr.getAttribute("data-id"));
         if (!game) return;
         var act = b.getAttribute("data-act");
         if (act === "edit") openEditor(game);
@@ -240,10 +210,6 @@
         else if (act === "vis") toggleVisible(game);
       });
     });
-  }
-
-  function byId(id) {
-    return state.games.filter(function (g) { return String(g.id) === String(id); })[0] || null;
   }
 
   el.q.addEventListener("input", function () { state.search = el.q.value; render(); });
@@ -301,17 +267,17 @@
       await load();
       toast("اتحذفت ✅");
     } catch (err) {
-      toast("مش قادر أحذف: " + (err.message || ""), true);
+      toast("مش أقدر أحذف: " + (err.message || ""), true);
     } finally {
       setBusy(false);
     }
   }
 
-  /* ---------- المحرّر ---------- */
+  /* ---------- الفورم ---------- */
   function waRow(label, phone) {
     var row = document.createElement("div");
-    row.className = "d-wa-row";
-    row.innerHTML = '<input class="lb" placeholder="الاسم (يوسف)" value="' + esc(label || "") + '">' +
+    row.className = "ed-wa-row";
+    row.innerHTML = '<input class="lb" placeholder="الاسم" value="' + esc(label || "") + '">' +
       '<input class="ph" placeholder="201555371568" inputmode="tel" value="' + esc(phone || "") + '">' +
       '<button class="rm" type="button" title="شيل">×</button>';
     row.querySelector(".rm").addEventListener("click", function () { row.remove(); });
@@ -339,61 +305,55 @@
   el.file.addEventListener("change", function () {
     var f = el.file.files && el.file.files[0];
     state.file = f || null;
-    el.picHint.textContent = f ? f.name : "PNG / JPG / WEBP — حتى 5MB";
+    el.picHint.textContent = f ? f.name : "PNG / JPG / WEBP — 5MB";
     if (f) setPic(URL.createObjectURL(f));
   });
-
-  function openEditor(game) {
-    state.editing = game || null;
-    state.file = null;
-    el.file.value = "";
-    say("");
-    el.picHint.textContent = "PNG / JPG / WEBP — حتى 5MB";
-    el.sheetTitle.textContent = game ? "تعديل اللعبة" : "لعبة جديدة";
-    el.name.value = game ? (game.name || "") : "";
-    el.category.value = game ? (game.category || "") : "أكشن";
-    el.platform.value = game ? (game.platform || "PS4") : "PS4";
-    el.order.value = String(game ? (Number(game.sort_order) || 0) : nextOrder());
-    el.featured.checked = game ? !!game.is_featured : false;
-    el.visible.checked = game ? game.is_visible !== false : true;
-
-    var url = game ? imgSrc(game) : "";
-    el.imgUrl.value = game ? (game.image || "") : "";
-    setPic(url);
-
-    el.waRows.innerHTML = "";
-    var opts = game ? optionsOf(game) : [];
-    if (opts.length) {
-      opts.forEach(function (o) { waRow(o.label || "", phoneOf(o.whatsapp)); });
-    } else {
-      var names = Object.keys(cfg.WHATSAPP || {});
-      names.forEach(function (n) { waRow(n, cfg.WHATSAPP[n]); });
-    }
-
-    el.sheet.hidden = false;
-    document.body.style.overflow = "hidden";
-    el.name.focus();
-  }
-
-  function closeEditor() {
-    el.sheet.hidden = true;
-    state.editing = null;
-    state.file = null;
-    document.body.style.overflow = "";
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function (b) {
-    b.addEventListener("click", closeEditor);
-  });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !el.sheet.hidden) closeEditor(); });
-
-  el.newBtn.addEventListener("click", function () { openEditor(null); });
 
   function nextOrder() {
     var max = 0;
     state.games.forEach(function (g) { max = Math.max(max, Number(g.sort_order) || 0); });
     return max + 1;
   }
+
+  function openEditor(game) {
+    state.editing = game || null;
+    state.file = null;
+    el.file.value = "";
+    say("");
+    el.picHint.textContent = "PNG / JPG / WEBP — 5MB";
+    el.sheetTitle.textContent = game ? "تعديل: " + (game.name || "") : "لعبة جديدة";
+    el.name.value = game ? (game.name || "") : "";
+    el.category.value = game ? (game.category || "") : "أكشن";
+    el.platform.value = game ? (game.platform || "PS4") : "PS4";
+    el.order.value = String(game ? (Number(game.sort_order) || 0) : nextOrder());
+    el.featured.checked = game ? !!game.is_featured : false;
+    el.visible.checked = game ? game.is_visible !== false : true;
+    el.imgUrl.value = game ? (game.image || "") : "";
+    setPic(game ? imgSrc(game) : "");
+
+    el.waRows.innerHTML = "";
+    var opts = game ? optionsOf(game) : [];
+    if (opts.length) {
+      opts.forEach(function (o) { waRow(o.label || "", phoneOf(o.whatsapp)); });
+    } else {
+      Object.keys(cfg.WHATSAPP || {}).forEach(function (n) { waRow(n, cfg.WHATSAPP[n]); });
+    }
+
+    el.form.hidden = false;
+    el.form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    el.name.focus();
+  }
+
+  function closeEditor() {
+    el.form.hidden = true;
+    state.editing = null;
+    state.file = null;
+    say("");
+  }
+
+  el.edClose.addEventListener("click", closeEditor);
+  el.edCancel.addEventListener("click", closeEditor);
+  el.newBtn.addEventListener("click", function () { openEditor(null); });
 
   async function uploadImage(file) {
     if (!file.type || file.type.indexOf("image/") !== 0) throw new Error("الملف لازم يكون صورة.");
@@ -417,7 +377,7 @@
     if (!state.file && !state.imageUrl.trim()) { say("حط صورة للعبة (ارفعها أو الصق رابطها).", "bad"); return; }
 
     var options = [];
-    Array.prototype.forEach.call(el.waRows.querySelectorAll(".d-wa-row"), function (row) {
+    Array.prototype.forEach.call(el.waRows.querySelectorAll(".ed-wa-row"), function (row) {
       var label = row.querySelector(".lb").value.trim();
       var phone = normPhone(row.querySelector(".ph").value);
       if (!phone) return;
